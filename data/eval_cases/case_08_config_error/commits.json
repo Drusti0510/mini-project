@@ -1,0 +1,13 @@
+[
+  {
+    "sha": "c8888888",
+    "author": "dev2",
+    "message": "feat: load JWT_SECRET from env settings",
+    "files": [
+      "auth/settings.py"
+    ],
+    "patch": "",
+    "committed_at": "2026-10-10T13:40:00Z",
+    "deployed_at": "2026-10-10T13:50:00Z"
+  }
+]

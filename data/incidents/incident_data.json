@@ -1,0 +1,51 @@
+
+{
+  "incident": {
+    "service": "Login service",
+    "affected_users": 1200,
+    "service_status": "partially_unavailable",
+    "business_critical": true,
+    "data_loss": false
+  },
+  "logs": [
+    {
+      "cause": "Login service failure",
+      "matches": 7,
+      "summary": "Authentication API timeout found in login service logs",
+      "ref": "login_log_001",
+      "missing_info": [
+        "authentication_service_metrics"
+      ],
+      "verify_questions": [
+        "Was the authentication API responding during the incident?",
+        "Were login requests timing out for all users?"
+      ],
+      "action_keys": [
+        "CHECK_AUTHENTICATION_API",
+        "INSPECT_LOGIN_SERVICE_LOGS"
+      ]
+    },
+    {
+      "cause": "Login service failure",
+      "matches": 4,
+      "summary": "Multiple failed login requests detected",
+      "ref": "login_log_002",
+      "missing_info": [],
+      "verify_questions": [
+        "Did failed login requests increase suddenly?"
+      ],
+      "action_keys": [
+        "ANALYZE_FAILED_LOGIN_REQUESTS"
+      ]
+    }
+  ],
+  "commits": [],
+  "history": [
+    {
+      "cause": "Login service failure",
+      "similarity": 0.5,
+      "summary": "Similar authentication service failure found in a past incident",
+      "ref": "login_incident_001"
+    }
+  ]
+}

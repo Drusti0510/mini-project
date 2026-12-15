@@ -1,0 +1,31 @@
+2026-10-09T11:50:00Z INFO orders-api: Health check OK
+2026-10-09T11:58:00Z ERROR orders-api: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_conn
+    return pool.acquire()
+TimeoutError: QueuePool limit reached
+2026-10-09T11:58:01Z ERROR orders-api: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_conn
+    return pool.acquire()
+TimeoutError: QueuePool limit reached
+2026-10-09T11:58:02Z ERROR orders-api: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_conn
+    return pool.acquire()
+TimeoutError: QueuePool limit reached
+2026-10-09T11:58:03Z ERROR orders-api: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_conn
+    return pool.acquire()
+TimeoutError: QueuePool limit reached
+2026-10-09T11:58:04Z ERROR orders-api: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_conn
+    return pool.acquire()
+TimeoutError: QueuePool limit reached
+2026-10-09T11:58:05Z ERROR orders-api: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_conn
+    return pool.acquire()
+TimeoutError: QueuePool limit reached

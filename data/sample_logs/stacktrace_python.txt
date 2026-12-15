@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30

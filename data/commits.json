@@ -1,0 +1,38 @@
+[
+  {
+    "sha": "a1b2c3d4",
+    "author": "dev1",
+    "service": "payment-service",
+    "message": "refactor: simplify OrderRepository session handling",
+    "files": [
+      "payments/repository.py"
+    ],
+    "patch": "diff --git a/payments/repository.py b/payments/repository.py\n--- a/payments/repository.py\n+++ b/payments/repository.py\n@@ -80,14 +80,10 @@ class OrderRepository:\n     def get_order(self, order_id):\n-        session = self.db.session()\n-        try:\n-            return session.query(Order).get(order_id)\n-        finally:\n-            session.close()\n+        # simplified: use the shared session helper\n+        return self.db.session().query(Order).get(order_id)\n\n     def list_orders(self, user_id):\n         session = self.db.session()\n",
+    "committed_at": "2026-10-09T11:20:00Z",
+    "deployed_at": "2026-10-09T11:42:00Z"
+  },
+  {
+    "sha": "3e2f1a0b",
+    "author": "dev2",
+    "service": "payment-service",
+    "message": "fix: log order id on charge failures",
+    "files": [
+      "payments/api/charge.py"
+    ],
+    "patch": "diff --git a/payments/api/charge.py b/payments/api/charge.py\n--- a/payments/api/charge.py\n+++ b/payments/api/charge.py\n@@ -55,4 +55,5 @@ def charge(order_id):\n     repo = OrderRepository()\n     try:\n         order = repo.get_order(order_id)\n+        log.info(\"charging order=%s\", order_id)\n",
+    "committed_at": "2026-10-09T11:00:00Z",
+    "deployed_at": "2026-10-09T11:40:00Z"
+  },
+  {
+    "sha": "9c8d7e6f",
+    "author": "dev3",
+    "service": "payment-service",
+    "message": "docs: update README",
+    "files": [
+      "README.md"
+    ],
+    "patch": "",
+    "committed_at": "2026-10-08T09:00:00Z",
+    "deployed_at": "2026-10-08T09:30:00Z"
+  }
+]

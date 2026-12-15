@@ -1,0 +1,419 @@
+2025-03-14T11:30:13Z INFO  payment-service: Health check OK
+2025-03-14T11:30:47Z INFO  payment-service: Health check OK
+2025-03-14T11:31:00Z INFO  payment-service: Payment request received order_id=ORD-4872 amount=90.99
+2025-03-14T11:31:19Z INFO  payment-service: Payment request received order_id=ORD-6947 amount=454.99
+2025-03-14T11:31:48Z INFO  payment-service: Health check OK
+2025-03-14T11:32:02Z INFO  payment-service: Payment request received order_id=ORD-4582 amount=124.99
+2025-03-14T11:32:08Z INFO  payment-service: Payment authorised order_id=ORD-2160 in 343ms
+2025-03-14T11:33:41Z INFO  payment-service: Health check OK
+2025-03-14T11:33:49Z INFO  payment-service: Payment request received order_id=ORD-1525 amount=417.99
+2025-03-14T11:34:01Z INFO  payment-service: Payment request received order_id=ORD-2104 amount=468.99
+2025-03-14T11:34:20Z INFO  payment-service: Payment authorised order_id=ORD-7252 in 385ms
+2025-03-14T11:34:44Z INFO  payment-service: Payment request received order_id=ORD-4733 amount=400.99
+2025-03-14T11:34:50Z INFO  payment-service: Health check OK
+2025-03-14T11:34:52Z INFO  payment-service: Health check OK
+2025-03-14T11:36:12Z INFO  payment-service: Payment request received order_id=ORD-2796 amount=83.99
+2025-03-14T11:36:37Z INFO  payment-service: Health check OK
+2025-03-14T11:36:41Z INFO  payment-service: Payment request received order_id=ORD-9856 amount=433.99
+2025-03-14T11:36:43Z INFO  payment-service: Payment request received order_id=ORD-7596 amount=377.99
+2025-03-14T11:36:53Z INFO  payment-service: Payment authorised order_id=ORD-5554 in 312ms
+2025-03-14T11:37:15Z INFO  payment-service: Health check OK
+2025-03-14T11:37:36Z INFO  payment-service: Payment request received order_id=ORD-5506 amount=130.99
+2025-03-14T11:37:49Z INFO  payment-service: Health check OK
+2025-03-14T11:38:31Z INFO  payment-service: Payment authorised order_id=ORD-2291 in 362ms
+2025-03-14T11:38:35Z INFO  payment-service: Payment request received order_id=ORD-8787 amount=489.99
+2025-03-14T11:40:55Z INFO  payment-service: Health check OK
+2025-03-14T11:41:01Z INFO  payment-service: Health check OK
+2025-03-14T11:41:40Z INFO  payment-service: Health check OK
+2025-03-14T11:42:11Z INFO  payment-service: Health check OK
+2025-03-14T11:42:59Z INFO  payment-service: Health check OK
+2025-03-14T11:43:07Z INFO  payment-service: Health check OK
+2025-03-14T11:43:34Z INFO  payment-service: Health check OK
+2025-03-14T11:43:34Z INFO  payment-service: Payment request received order_id=ORD-7126 amount=395.99
+2025-03-14T11:43:43Z INFO  payment-service: Health check OK
+2025-03-14T11:44:18Z INFO  payment-service: Health check OK
+2025-03-14T11:44:24Z INFO  payment-service: Health check OK
+2025-03-14T11:44:41Z INFO  payment-service: Payment authorised order_id=ORD-2674 in 127ms
+2025-03-14T11:44:58Z INFO  payment-service: Payment request received order_id=ORD-9348 amount=257.99
+2025-03-14T11:45:14Z INFO  payment-service: Payment request received order_id=ORD-2679 amount=351.99
+2025-03-14T11:45:20Z INFO  payment-service: Payment request received order_id=ORD-6539 amount=15.99
+2025-03-14T11:46:14Z INFO  payment-service: Payment authorised order_id=ORD-8953 in 189ms
+2025-03-14T11:46:42Z INFO  payment-service: Payment request received order_id=ORD-8573 amount=199.99
+2025-03-14T11:46:50Z INFO  payment-service: Health check OK
+2025-03-14T11:47:09Z INFO  payment-service: Health check OK
+2025-03-14T11:47:56Z INFO  payment-service: Health check OK
+2025-03-14T11:47:58Z INFO  payment-service: Health check OK
+2025-03-14T11:48:03Z INFO  payment-service: Payment request received order_id=ORD-8527 amount=279.99
+2025-03-14T11:48:13Z INFO  payment-service: Health check OK
+2025-03-14T11:48:25Z INFO  payment-service: Health check OK
+2025-03-14T11:48:59Z INFO  payment-service: Payment request received order_id=ORD-3615 amount=362.99
+2025-03-14T11:49:00Z INFO  payment-service: Payment authorised order_id=ORD-5092 in 118ms
+2025-03-14T11:49:45Z INFO  payment-service: Payment request received order_id=ORD-4814 amount=448.99
+2025-03-14T11:50:00Z INFO  payment-service: Service deployed version 2.4.1 (commit 9f3c2ab)
+2025-03-14T11:50:00Z INFO  payment-service: Health check OK
+2025-03-14T11:50:02Z INFO  payment-service: Payment authorised order_id=ORD-3591 in 312ms
+2025-03-14T11:50:22Z INFO  payment-service: Health check OK
+2025-03-14T11:50:59Z INFO  payment-service: Payment request received order_id=ORD-1949 amount=128.99
+2025-03-14T11:51:16Z INFO  payment-service: Payment authorised order_id=ORD-7118 in 304ms
+2025-03-14T11:51:28Z INFO  payment-service: Payment request received order_id=ORD-9179 amount=207.99
+2025-03-14T11:51:32Z INFO  payment-service: Payment authorised order_id=ORD-5386 in 113ms
+2025-03-14T11:53:09Z INFO  payment-service: Payment request received order_id=ORD-5073 amount=103.99
+2025-03-14T11:53:28Z INFO  payment-service: Health check OK
+2025-03-14T11:54:41Z INFO  payment-service: Health check OK
+2025-03-14T11:54:54Z INFO  payment-service: Payment request received order_id=ORD-7065 amount=186.99
+2025-03-14T11:55:05Z WARN  payment-service: Connection pool usage high: 70% (14/20 connections in use)
+2025-03-14T11:55:22Z WARN  payment-service: Connection pool usage high: 70% (14/20 connections in use)
+2025-03-14T11:55:39Z WARN  payment-service: Slow query detected: took 1637ms
+2025-03-14T11:55:56Z INFO  payment-service: Payment request received order_id=ORD-6881 amount=438.99
+2025-03-14T11:55:56Z WARN  payment-service: Connection pool usage high: 75% (15/20 connections in use)
+2025-03-14T11:56:10Z WARN  payment-service: Connection pool usage high: 80% (16/20 connections in use)
+2025-03-14T11:56:28Z WARN  payment-service: Slow query detected: took 1976ms
+2025-03-14T11:56:44Z WARN  payment-service: Connection pool usage high: 85% (17/20 connections in use)
+2025-03-14T11:57:04Z WARN  payment-service: Connection pool usage high: 85% (17/20 connections in use)
+2025-03-14T11:57:20Z WARN  payment-service: Slow query detected: took 3097ms
+2025-03-14T11:57:38Z WARN  payment-service: Connection pool usage high: 90% (18/20 connections in use)
+2025-03-14T11:57:54Z WARN  payment-service: Connection pool usage high: 95% (19/20 connections in use)
+2025-03-14T11:58:12Z WARN  payment-service: Slow query detected: took 2626ms
+2025-03-14T11:58:24Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T11:58:31Z ERROR payment-service: Payment failed order_id=ORD-2697 reason=db_unavailable
+2025-03-14T11:58:39Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T11:58:46Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T11:58:49Z INFO  payment-service: Health check OK
+2025-03-14T11:58:51Z INFO  payment-service: Payment authorised order_id=ORD-5552 in 159ms
+2025-03-14T11:58:53Z INFO  payment-service: Payment request received order_id=ORD-9835 amount=391.99
+2025-03-14T11:58:54Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T11:59:02Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T11:59:09Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T11:59:17Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T11:59:24Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T11:59:25Z INFO  payment-service: Payment authorised order_id=ORD-7939 in 290ms
+2025-03-14T11:59:32Z ERROR payment-service: Payment failed order_id=ORD-3546 reason=db_unavailable
+2025-03-14T11:59:40Z ERROR payment-service: Payment failed order_id=ORD-5462 reason=db_unavailable
+2025-03-14T11:59:47Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T11:59:55Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:00:02Z ERROR payment-service: Timeout acquiring connection after 45s
+2025-03-14T12:00:10Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:00:15Z INFO  payment-service: Health check OK
+2025-03-14T12:00:18Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:00:25Z ERROR payment-service: Payment failed order_id=ORD-6617 reason=db_unavailable
+2025-03-14T12:00:33Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:00:37Z INFO  payment-service: Payment request received order_id=ORD-7912 amount=98.99
+2025-03-14T12:00:40Z ERROR payment-service: Payment failed order_id=ORD-4335 reason=db_unavailable
+2025-03-14T12:00:48Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=820892
+2025-03-14T12:00:56Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:01:03Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=765046
+2025-03-14T12:01:11Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=994343
+2025-03-14T12:01:18Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:01:19Z INFO  payment-service: Payment request received order_id=ORD-5339 amount=76.99
+2025-03-14T12:01:26Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:01:34Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=629959
+2025-03-14T12:01:41Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:01:49Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:01:52Z INFO  payment-service: Health check OK
+2025-03-14T12:01:56Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:01:57Z INFO  payment-service: Health check OK
+2025-03-14T12:02:04Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:02:12Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:02:17Z INFO  payment-service: Payment authorised order_id=ORD-4119 in 128ms
+2025-03-14T12:02:19Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:02:27Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:02:34Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:02:42Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:02:50Z ERROR payment-service: Timeout acquiring connection after 45s
+2025-03-14T12:02:57Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:03:05Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:03:10Z INFO  payment-service: Payment request received order_id=ORD-9727 amount=397.99
+2025-03-14T12:03:12Z ERROR payment-service: Payment failed order_id=ORD-7939 reason=db_unavailable
+2025-03-14T12:03:20Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:03:28Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:03:35Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:03:43Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:03:50Z ERROR payment-service: Payment failed order_id=ORD-6464 reason=db_unavailable
+2025-03-14T12:03:58Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:04:06Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:04:13Z ERROR payment-service: Payment failed order_id=ORD-5291 reason=db_unavailable
+2025-03-14T12:04:21Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=269430
+2025-03-14T12:04:28Z ERROR payment-service: Timeout acquiring connection after 45s
+2025-03-14T12:04:29Z INFO  payment-service: Health check OK
+2025-03-14T12:04:36Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:04:39Z INFO  payment-service: Health check OK
+2025-03-14T12:04:44Z ERROR payment-service: Payment failed order_id=ORD-8007 reason=db_unavailable
+2025-03-14T12:04:51Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:04:59Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:05:06Z ERROR payment-service: Timeout acquiring connection after 45s
+2025-03-14T12:05:14Z ERROR payment-service: Payment failed order_id=ORD-1158 reason=db_unavailable
+2025-03-14T12:05:19Z INFO  payment-service: Payment authorised order_id=ORD-2982 in 206ms
+2025-03-14T12:05:22Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:05:29Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:05:37Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:05:44Z ERROR payment-service: Payment failed order_id=ORD-2232 reason=db_unavailable
+2025-03-14T12:05:52Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:06:00Z ERROR payment-service: Timeout acquiring connection after 45s
+2025-03-14T12:06:07Z ERROR payment-service: Payment failed order_id=ORD-3442 reason=db_unavailable
+2025-03-14T12:06:12Z INFO  payment-service: Payment request received order_id=ORD-6310 amount=255.99
+2025-03-14T12:06:15Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:06:22Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:06:30Z ERROR payment-service: Payment failed order_id=ORD-9938 reason=db_unavailable
+2025-03-14T12:06:38Z ERROR payment-service: Payment failed order_id=ORD-1590 reason=db_unavailable
+2025-03-14T12:06:39Z INFO  payment-service: Payment authorised order_id=ORD-6573 in 137ms
+2025-03-14T12:06:45Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:06:48Z INFO  payment-service: Payment request received order_id=ORD-8744 amount=129.99
+2025-03-14T12:06:53Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=975136
+2025-03-14T12:07:00Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:07:08Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=710805
+2025-03-14T12:07:12Z INFO  payment-service: Payment authorised order_id=ORD-4611 in 309ms
+2025-03-14T12:07:13Z INFO  payment-service: Payment request received order_id=ORD-7912 amount=21.99
+2025-03-14T12:07:16Z ERROR payment-service: Payment failed order_id=ORD-3426 reason=db_unavailable
+2025-03-14T12:07:23Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:07:31Z INFO  payment-service: Payment request received order_id=ORD-5342 amount=275.99
+2025-03-14T12:07:31Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:07:38Z ERROR payment-service: Timeout acquiring connection after 30s
+2025-03-14T12:07:46Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:07:48Z INFO  payment-service: Payment request received order_id=ORD-4608 amount=8.99
+2025-03-14T12:07:54Z ERROR payment-service: Database connection pool exhausted
+Traceback (most recent call last):
+  File "/app/payments/service.py", line 142, in process_payment
+    session = get_db_session()
+  File "/app/payments/db.py", line 58, in get_db_session
+    return engine.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 177, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30
+2025-03-14T12:08:01Z INFO  payment-service: Payment request received order_id=ORD-6313 amount=436.99
+2025-03-14T12:08:01Z ERROR payment-service: Payment failed order_id=ORD-3088 reason=db_unavailable
+2025-03-14T12:08:09Z ERROR payment-service: Upstream returned HTTP 503 for POST /v1/charge request_id=143860
+2025-03-14T12:08:19Z INFO  payment-service: Health check OK
+2025-03-14T12:08:43Z INFO  payment-service: Payment request received order_id=ORD-2403 amount=379.99
+2025-03-14T12:09:54Z INFO  payment-service: Payment authorised order_id=ORD-7543 in 265ms

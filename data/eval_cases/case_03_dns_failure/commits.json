@@ -1,0 +1,13 @@
+[
+  {
+    "sha": "c3333333",
+    "author": "dev3",
+    "message": "config: update db host url",
+    "files": [
+      "config/prod.yaml"
+    ],
+    "patch": "",
+    "committed_at": "2026-10-10T08:50:00Z",
+    "deployed_at": "2026-10-10T09:00:00Z"
+  }
+]

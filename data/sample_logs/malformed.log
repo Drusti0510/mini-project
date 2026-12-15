@@ -1,0 +1,9 @@
+this is not a log line
+2025-03-14T11:00:00Z INFO payment-service: ok
+2025-13-99T99:99:99Z ERROR payment-service: bad timestamp
+
+2025-03-14T11:00:05Z ERROR payment-service: boom
+Traceback (most recent call last):
+  File "/app/x.py", line 1, in f
+ValueError: x
+garbage after trace?? 

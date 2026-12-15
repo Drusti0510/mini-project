@@ -1,0 +1,5 @@
+2026-10-10T11:00:00Z ERROR ledger: psycopg2.errors.DeadlockDetected: deadlock detected on table accounts
+2026-10-10T11:00:01Z ERROR ledger: psycopg2.errors.DeadlockDetected: deadlock detected on table accounts
+2026-10-10T11:00:02Z ERROR ledger: psycopg2.errors.DeadlockDetected: deadlock detected on table accounts
+2026-10-10T11:00:03Z ERROR ledger: psycopg2.errors.DeadlockDetected: deadlock detected on table accounts
+2026-10-10T11:00:04Z ERROR ledger: psycopg2.errors.DeadlockDetected: deadlock detected on table accounts

@@ -1,0 +1,569 @@
+2026-10-09T11:20:00Z INFO payment-service Health check OK
+2026-10-09T11:20:33Z INFO payment-service Health check OK
+2026-10-09T11:21:06Z INFO payment-service Health check OK
+2026-10-09T11:21:39Z INFO payment-service Health check OK
+2026-10-09T11:22:12Z INFO payment-service Health check OK
+2026-10-09T11:22:45Z INFO payment-service Health check OK
+2026-10-09T11:23:18Z INFO payment-service Health check OK
+2026-10-09T11:23:51Z INFO payment-service Health check OK
+2026-10-09T11:24:24Z INFO payment-service Health check OK
+2026-10-09T11:24:57Z INFO payment-service Health check OK
+2026-10-09T11:25:30Z INFO payment-service Health check OK
+2026-10-09T11:26:03Z INFO payment-service Health check OK
+2026-10-09T11:26:36Z INFO payment-service Health check OK
+2026-10-09T11:27:09Z INFO payment-service Health check OK
+2026-10-09T11:27:42Z INFO payment-service Health check OK
+2026-10-09T11:28:15Z INFO payment-service Health check OK
+2026-10-09T11:28:48Z INFO payment-service Health check OK
+2026-10-09T11:29:21Z INFO payment-service Health check OK
+2026-10-09T11:29:54Z INFO payment-service Health check OK
+2026-10-09T11:30:27Z INFO payment-service Health check OK
+2026-10-09T11:31:00Z INFO payment-service Health check OK
+2026-10-09T11:31:33Z INFO payment-service Health check OK
+2026-10-09T11:32:06Z INFO payment-service Health check OK
+2026-10-09T11:32:39Z INFO payment-service Health check OK
+2026-10-09T11:33:12Z INFO payment-service Health check OK
+2026-10-09T11:33:45Z INFO payment-service Health check OK
+2026-10-09T11:34:18Z INFO payment-service Health check OK
+2026-10-09T11:34:51Z INFO payment-service Health check OK
+2026-10-09T11:35:24Z INFO payment-service Health check OK
+2026-10-09T11:35:57Z INFO payment-service Health check OK
+2026-10-09T11:36:30Z INFO payment-service Health check OK
+2026-10-09T11:37:03Z INFO payment-service Health check OK
+2026-10-09T11:37:36Z INFO payment-service Health check OK
+2026-10-09T11:38:09Z INFO payment-service Health check OK
+2026-10-09T11:38:42Z INFO payment-service Health check OK
+2026-10-09T11:39:15Z INFO payment-service Health check OK
+2026-10-09T11:39:48Z INFO payment-service Health check OK
+2026-10-09T11:40:21Z INFO payment-service Health check OK
+2026-10-09T11:40:54Z INFO payment-service Health check OK
+2026-10-09T11:41:27Z INFO payment-service Health check OK
+2026-10-09T11:42:00Z INFO payment-service Health check OK
+2026-10-09T11:42:33Z INFO payment-service Health check OK
+2026-10-09T11:43:06Z INFO payment-service Health check OK
+2026-10-09T11:43:39Z INFO payment-service Health check OK
+2026-10-09T11:44:12Z INFO payment-service Health check OK
+2026-10-09T11:44:45Z INFO payment-service Health check OK
+2026-10-09T11:45:18Z INFO payment-service Health check OK
+2026-10-09T11:45:51Z INFO payment-service Health check OK
+2026-10-09T11:46:24Z INFO payment-service Health check OK
+2026-10-09T11:46:57Z INFO payment-service Health check OK
+2026-10-09T11:47:30Z INFO payment-service Health check OK
+2026-10-09T11:48:03Z INFO payment-service Health check OK
+2026-10-09T11:48:36Z INFO payment-service Health check OK
+2026-10-09T11:49:09Z INFO payment-service Health check OK
+2026-10-09T11:49:42Z INFO payment-service Health check OK
+2026-10-09T11:50:15Z INFO payment-service Health check OK
+2026-10-09T11:50:48Z INFO payment-service Health check OK
+2026-10-09T11:51:21Z INFO payment-service Health check OK
+2026-10-09T11:51:54Z INFO payment-service Health check OK
+2026-10-09T11:52:00Z WARN payment-service Connection pool usage at 60% (12/20)
+2026-10-09T11:52:27Z INFO payment-service Health check OK
+2026-10-09T11:52:40Z WARN payment-service Connection pool usage at 65% (13/20)
+2026-10-09T11:53:00Z INFO payment-service Health check OK
+2026-10-09T11:53:00Z WARN payment-service Retrying notification attempt=1 order=24000
+2026-10-09T11:53:20Z WARN payment-service Connection pool usage at 70% (14/20)
+2026-10-09T11:53:33Z INFO payment-service Health check OK
+2026-10-09T11:54:00Z WARN payment-service Connection pool usage at 75% (15/20)
+2026-10-09T11:54:00Z WARN payment-service Retrying notification attempt=2 order=24001
+2026-10-09T11:54:06Z INFO payment-service Health check OK
+2026-10-09T11:54:39Z INFO payment-service Health check OK
+2026-10-09T11:54:40Z WARN payment-service Connection pool usage at 80% (16/20)
+2026-10-09T11:55:00Z WARN payment-service Retrying notification attempt=3 order=24002
+2026-10-09T11:55:12Z INFO payment-service Health check OK
+2026-10-09T11:55:20Z WARN payment-service Connection pool usage at 85% (17/20)
+2026-10-09T11:55:45Z INFO payment-service Health check OK
+2026-10-09T11:56:00Z WARN payment-service Connection pool usage at 90% (18/20)
+2026-10-09T11:56:00Z WARN payment-service Retrying notification attempt=4 order=24003
+2026-10-09T11:56:18Z INFO payment-service Health check OK
+2026-10-09T11:56:40Z WARN payment-service Connection pool usage at 95% (19/20)
+2026-10-09T11:56:51Z INFO payment-service Health check OK
+2026-10-09T11:57:24Z INFO payment-service Health check OK
+2026-10-09T11:57:57Z INFO payment-service Health check OK
+2026-10-09T11:58:24Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T11:58:24Z ERROR payment-service Request 8075 failed order=24225 status=500
+2026-10-09T11:58:30Z INFO payment-service Health check OK
+2026-10-09T11:58:41Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T11:58:41Z ERROR payment-service Request 8076 failed order=24226 status=500
+2026-10-09T11:58:58Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T11:58:58Z ERROR payment-service Request 8077 failed order=24227 status=500
+2026-10-09T11:59:03Z INFO payment-service Health check OK
+2026-10-09T11:59:15Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T11:59:15Z ERROR payment-service Request 8078 failed order=24228 status=500
+2026-10-09T11:59:32Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T11:59:32Z ERROR payment-service Request 8079 failed order=24229 status=500
+2026-10-09T11:59:36Z INFO payment-service Health check OK
+2026-10-09T11:59:49Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T11:59:49Z ERROR payment-service Request 8080 failed order=24230 status=500
+2026-10-09T12:00:06Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:00:06Z ERROR payment-service Request 8081 failed order=24231 status=500
+2026-10-09T12:00:09Z INFO payment-service Health check OK
+2026-10-09T12:00:23Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:00:23Z ERROR payment-service Request 8082 failed order=24232 status=500
+2026-10-09T12:00:40Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:00:40Z ERROR payment-service Request 8083 failed order=24233 status=500
+2026-10-09T12:00:42Z INFO payment-service Health check OK
+2026-10-09T12:00:57Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:00:57Z ERROR payment-service Request 8084 failed order=24234 status=500
+2026-10-09T12:01:14Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:01:14Z ERROR payment-service Request 8085 failed order=24235 status=500
+2026-10-09T12:01:15Z INFO payment-service Health check OK
+2026-10-09T12:01:31Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:01:31Z ERROR payment-service Request 8086 failed order=24236 status=500
+2026-10-09T12:01:48Z INFO payment-service Health check OK
+2026-10-09T12:01:48Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:01:48Z ERROR payment-service Request 8087 failed order=24237 status=500
+2026-10-09T12:02:05Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:02:05Z ERROR payment-service Request 8088 failed order=24238 status=500
+2026-10-09T12:02:21Z INFO payment-service Health check OK
+2026-10-09T12:02:22Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:02:22Z ERROR payment-service Request 8089 failed order=24239 status=500
+2026-10-09T12:02:39Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:02:39Z ERROR payment-service Request 8090 failed order=24240 status=500
+2026-10-09T12:02:54Z INFO payment-service Health check OK
+2026-10-09T12:02:56Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:02:56Z ERROR payment-service Request 8091 failed order=24241 status=500
+2026-10-09T12:03:13Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:03:13Z ERROR payment-service Request 8092 failed order=24242 status=500
+2026-10-09T12:03:27Z INFO payment-service Health check OK
+2026-10-09T12:03:30Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:03:30Z ERROR payment-service Request 8093 failed order=24243 status=500
+2026-10-09T12:03:47Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:03:47Z ERROR payment-service Request 8094 failed order=24244 status=500
+2026-10-09T12:04:00Z INFO payment-service Health check OK
+2026-10-09T12:04:04Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:04:04Z ERROR payment-service Request 8095 failed order=24245 status=500
+2026-10-09T12:04:21Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:04:21Z ERROR payment-service Request 8096 failed order=24246 status=500
+2026-10-09T12:04:33Z INFO payment-service Health check OK
+2026-10-09T12:04:38Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:04:38Z ERROR payment-service Request 8097 failed order=24247 status=500
+2026-10-09T12:04:55Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:04:55Z ERROR payment-service Request 8098 failed order=24248 status=500
+2026-10-09T12:05:06Z INFO payment-service Health check OK
+2026-10-09T12:05:12Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:05:12Z ERROR payment-service Request 8099 failed order=24249 status=500
+2026-10-09T12:05:29Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:05:29Z ERROR payment-service Request 8100 failed order=24250 status=500
+2026-10-09T12:05:39Z INFO payment-service Health check OK
+2026-10-09T12:05:46Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:05:46Z ERROR payment-service Request 8101 failed order=24251 status=500
+2026-10-09T12:06:03Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:06:03Z ERROR payment-service Request 8102 failed order=24252 status=500
+2026-10-09T12:06:12Z INFO payment-service Health check OK
+2026-10-09T12:06:20Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:06:20Z ERROR payment-service Request 8103 failed order=24253 status=500
+2026-10-09T12:06:37Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:06:37Z ERROR payment-service Request 8104 failed order=24254 status=500
+2026-10-09T12:06:45Z INFO payment-service Health check OK
+2026-10-09T12:06:54Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:06:54Z ERROR payment-service Request 8105 failed order=24255 status=500
+2026-10-09T12:07:11Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:07:11Z ERROR payment-service Request 8106 failed order=24256 status=500
+2026-10-09T12:07:18Z INFO payment-service Health check OK
+2026-10-09T12:07:28Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:07:28Z ERROR payment-service Request 8107 failed order=24257 status=500
+2026-10-09T12:07:45Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:07:45Z ERROR payment-service Request 8108 failed order=24258 status=500
+2026-10-09T12:07:51Z INFO payment-service Health check OK
+2026-10-09T12:08:02Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:08:02Z ERROR payment-service Request 8109 failed order=24259 status=500
+2026-10-09T12:08:19Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:08:19Z ERROR payment-service Request 8110 failed order=24260 status=500
+2026-10-09T12:08:24Z INFO payment-service Health check OK
+2026-10-09T12:08:36Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:08:36Z ERROR payment-service Request 8111 failed order=24261 status=500
+2026-10-09T12:08:53Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:08:53Z ERROR payment-service Request 8112 failed order=24262 status=500
+2026-10-09T12:09:10Z ERROR payment-service QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+Traceback (most recent call last):
+  File "gunicorn/workers/sync.py", line 135, in handle
+    self.handle_request(listener, req, client, addr)
+  File "payments/api/charge.py", line 57, in charge
+    order = repo.get_order(order_id)
+  File "payments/repository.py", line 82, in get_order
+    return self.db.session().query(Order).get(order_id)
+  File "sqlalchemy/pool/impl.py", line 144, in _do_get
+    raise exc.TimeoutError(
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+2026-10-09T12:09:10Z ERROR payment-service Request 8113 failed order=24263 status=500

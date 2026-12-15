@@ -1,0 +1,5 @@
+2026-10-10T09:10:00Z ERROR gateway: getaddrinfo ENOTFOUND db.internal.local: Temporary failure in name resolution
+2026-10-10T09:10:01Z ERROR gateway: getaddrinfo ENOTFOUND db.internal.local: Temporary failure in name resolution
+2026-10-10T09:10:02Z ERROR gateway: getaddrinfo ENOTFOUND db.internal.local: Temporary failure in name resolution
+2026-10-10T09:10:03Z ERROR gateway: getaddrinfo ENOTFOUND db.internal.local: Temporary failure in name resolution
+2026-10-10T09:10:04Z ERROR gateway: getaddrinfo ENOTFOUND db.internal.local: Temporary failure in name resolution

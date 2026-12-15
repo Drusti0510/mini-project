@@ -1,0 +1,166 @@
+{
+  "db_connection_pool_exhaustion": {
+    "title": "Database connection pool exhausted (probable connection leak)",
+    "log_patterns": [
+      "QueuePool limit",
+      "pool (exhausted|timeout)",
+      "too many connections",
+      "remaining connection slots",
+      "HikariPool.*(timeout|unavailable|not available)",
+      "pool usage",
+      "timeout acquiring connection",
+      "db_unavailable"
+    ],
+    "change_terms": ["close(", "release", "finally", "dispose", "pool", "connection"],
+    "actions": ["verify_deployment", "check_pool_metrics", "rollback_deployment", "restart_service"],
+    "verify": [
+      "Does pool utilisation climb steadily after the deploy (leak) or jump with traffic?",
+      "Does the database show many idle-in-transaction sessions from this service?",
+      "Did request volume change since the deploy?"
+    ]
+  },
+  "memory_exhaustion": {
+    "title": "Memory exhaustion (OOM)",
+    "log_patterns": ["OutOfMemoryError", "MemoryError", "oom-kill", "Killed process"],
+    "change_terms": ["cache", "buffer", "list(", "append(", "heap"],
+    "actions": ["verify_deployment", "restart_service", "rollback_deployment"],
+    "verify": ["Does container memory grow monotonically between restarts?"]
+  },
+  "upstream_timeout": {
+    "title": "Upstream dependency slow or unavailable",
+    "log_patterns": [
+      "upstream.*(timeout|unavailable)",
+      "upstream returned HTTP",
+      "ReadTimeout",
+      "503 Service Unavailable",
+      "circuit breaker (open|opened)"
+    ],
+    "change_terms": ["timeout", "retry", "backoff", "client"],
+    "actions": ["verify_deployment", "restart_service"],
+    "verify": ["Is the dependency's own dashboard red at the same time?"]
+  },
+  "config_error": {
+    "title": "Missing or invalid configuration",
+    "log_patterns": [
+      "(missing|invalid) (config|configuration|environment variable)",
+      "KeyError: '[A-Z_]+'",
+      "No such file or directory.*\\.(ya?ml|env|conf)"
+    ],
+    "change_terms": ["config", "env", ".yaml", ".yml", "settings"],
+    "actions": ["verify_deployment", "rollback_deployment"],
+    "verify": ["Diff the running environment variables against the previous release."]
+  },
+  "disk_full": {
+    "title": "Disk full / no space left on device",
+    "log_patterns": [
+      "no space left on device",
+      "ENOSPC",
+      "disk (is )?full",
+      "insufficient storage",
+      "write error.*space"
+    ],
+    "change_terms": ["log", "tmp", "cache", "upload", "volume", "disk"],
+    "actions": ["verify_deployment", "restart_service"],
+    "verify": [
+      "Which mount or volume is at 100% usage (df -h)?",
+      "Are unrotated logs or temporary files filling the disk?"
+    ]
+  },
+  "dns_failure": {
+    "title": "DNS resolution failure",
+    "log_patterns": [
+      "NXDOMAIN",
+      "Temporary failure in name resolution",
+      "Name or service not known",
+      "getaddrinfo.*(ENOTFOUND|EAI_AGAIN|failed)",
+      "no such host",
+      "UnknownHostException",
+      "dns.*(timeout|fail|error)"
+    ],
+    "change_terms": ["dns", "host", "endpoint", "url", "ingress", "service"],
+    "actions": ["verify_deployment"],
+    "verify": [
+      "Can the host or pod resolve the target hostname (nslookup / dig)?",
+      "Did a recent config or DNS record change alter the hostname?"
+    ]
+  },
+  "expired_certificate": {
+    "title": "Expired or invalid TLS/SSL certificate",
+    "log_patterns": [
+      "certificate has expired",
+      "CERT_HAS_EXPIRED",
+      "CERTIFICATE_VERIFY_FAILED",
+      "x509:.*expired",
+      "SSLHandshakeException",
+      "unable to verify the first certificate"
+    ],
+    "change_terms": ["cert", "tls", "ssl", "https", "pem", "ca"],
+    "actions": ["verify_deployment"],
+    "verify": [
+      "Check the certificate expiry date on the endpoint and renew or reload the TLS secret."
+    ]
+  },
+  "deadlock": {
+    "title": "Database or thread deadlock",
+    "log_patterns": [
+      "deadlock detected",
+      "DeadlockLoserDataAccessException",
+      "ER_LOCK_DEADLOCK",
+      "Lock wait timeout exceeded",
+      "found one Java-level deadlock",
+      "all goroutines are asleep - deadlock"
+    ],
+    "change_terms": ["lock", "transaction", "mutex", "synchronized", "for update"],
+    "actions": ["verify_deployment", "rollback_deployment", "restart_service"],
+    "verify": [
+      "Did a recent change alter database transaction or lock acquisition order?"
+    ]
+  },
+  "outside_service_down": {
+    "title": "External / third-party service down or unreachable",
+    "log_patterns": [
+      "ECONNREFUSED",
+      "ConnectionRefusedError",
+      "connection refused",
+      "502 Bad Gateway",
+      "504 Gateway Timeout",
+      "Host is unreachable",
+      "service unreachable"
+    ],
+    "change_terms": ["webhook", "api_url", "client", "gateway", "integration"],
+    "actions": ["verify_deployment"],
+    "verify": [
+      "Check the external provider's status page and test network connectivity from this host."
+    ]
+  },
+  "container_oom_killed": {
+    "title": "Container killed for exceeding memory limit (OOMKilled)",
+    "log_patterns": [
+      "OOMKilled",
+      "exit code 137",
+      "Memory cgroup out of memory",
+      "exceeded memory limit",
+      "cgroup.*oom"
+    ],
+    "change_terms": ["memory", "limit", "resources", "worker", "concurrency"],
+    "actions": ["verify_deployment", "restart_service", "rollback_deployment"],
+    "verify": [
+      "Check container memory limits and pod restart events (Exit Code 137 / OOMKilled)."
+    ]
+  },
+  "rate_limiting": {
+    "title": "Rate limit / quota exceeded (HTTP 429)",
+    "log_patterns": [
+      "429 Too Many Requests",
+      "rate limit(ing)? exceeded",
+      "ThrottlingException",
+      "quota exceeded",
+      "retry-after"
+    ],
+    "change_terms": ["retry", "batch", "concurrency", "rate", "throttle", "worker"],
+    "actions": ["verify_deployment", "rollback_deployment"],
+    "verify": [
+      "Did traffic spike or did a change increase request retries or worker concurrency?"
+    ]
+  }
+}

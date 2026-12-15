@@ -1,0 +1,26 @@
+[
+  {
+    "id": "INC-2041",
+    "title": "Payment DB pool exhausted after repository refactor",
+    "symptoms": "payment-service sqlalchemy.exc.TimeoutError QueuePool limit of size reached, connection timed out; request failed status=500",
+    "root_cause": "Database connections leaked because session.close() was missing after a repository refactor",
+    "category": "db_connection_pool_exhaustion",
+    "fix": "Rolled back the release; restored try/finally around sessions; added a pool-leak regression test"
+  },
+  {
+    "id": "INC-1500",
+    "title": "Search service out of memory",
+    "symptoms": "OutOfMemoryError pods killed heap growth",
+    "root_cause": "Unbounded cache",
+    "category": "memory_exhaustion",
+    "fix": "Bounded the cache"
+  },
+  {
+    "id": "INC-1777",
+    "title": "Missing environment variable after release",
+    "symptoms": "KeyError on startup",
+    "root_cause": "Config not added to deployment",
+    "category": "config_error",
+    "fix": "Added the variable"
+  }
+]

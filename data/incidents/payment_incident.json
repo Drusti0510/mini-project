@@ -1,0 +1,49 @@
+
+{
+  "incident": {
+    "service": "Payment service",
+    "affected_users": 800,
+    "service_status": "partially_unavailable",
+    "business_critical": true,
+    "data_loss": false
+  },
+  "logs": [
+    {
+      "cause": "Database connection failure",
+      "matches": 8,
+      "summary": "Database connection timeout found in payment service logs",
+      "ref": "payment_log_001",
+      "missing_info": ["database_metrics"],
+      "verify_questions": [
+        "Was the payment service unable to connect to the database?",
+        "Did database response time increase during the incident?"
+      ],
+      "action_keys": [
+        "CHECK_DATABASE_CONNECTION",
+        "INSPECT_PAYMENT_LOGS"
+      ]
+    },
+    {
+      "cause": "Payment code-change regression",
+      "matches": 6,
+      "summary": "Payment processing errors detected after a recent code change",
+      "ref": "payment_log_002",
+      "missing_info": [],
+      "verify_questions": [
+        "Did payment failures begin after the latest code deployment?"
+      ],
+      "action_keys": [
+        "REVIEW_PAYMENT_CODE_CHANGE"
+      ]
+    }
+  ],
+  "commits": [],
+  "history": [
+    {
+      "cause": "Database connection failure",
+      "similarity": 0.6,
+      "summary": "Similar database connection failure found in a past incident",
+      "ref": "payment_incident_001"
+    }
+  ]
+}

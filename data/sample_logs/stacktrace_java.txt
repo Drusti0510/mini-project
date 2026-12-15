@@ -1,0 +1,7 @@
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+	at org.springframework.jdbc.datasource.DataSourceUtils.doGetConnection(DataSourceUtils.java:159)
+	at com.acme.payments.repo.PaymentRepository.save(PaymentRepository.java:88)
+	at com.acme.payments.service.PaymentService.process(PaymentService.java:41)
+	at java.base/java.lang.Thread.run(Thread.java:833)

@@ -1,0 +1,5 @@
+2026-10-10T12:00:00Z ERROR mailer: HTTP 429 Too Many Requests: rate limit exceeded, retry-after 60
+2026-10-10T12:00:01Z ERROR mailer: HTTP 429 Too Many Requests: rate limit exceeded, retry-after 60
+2026-10-10T12:00:02Z ERROR mailer: HTTP 429 Too Many Requests: rate limit exceeded, retry-after 60
+2026-10-10T12:00:03Z ERROR mailer: HTTP 429 Too Many Requests: rate limit exceeded, retry-after 60
+2026-10-10T12:00:04Z ERROR mailer: HTTP 429 Too Many Requests: rate limit exceeded, retry-after 60

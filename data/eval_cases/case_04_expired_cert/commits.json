@@ -1,0 +1,13 @@
+[
+  {
+    "sha": "c4444444",
+    "author": "dev1",
+    "message": "docs: update changelog",
+    "files": [
+      "README.md"
+    ],
+    "patch": "",
+    "committed_at": "2026-10-09T10:00:00Z",
+    "deployed_at": "2026-10-09T10:15:00Z"
+  }
+]

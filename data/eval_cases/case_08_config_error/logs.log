@@ -1,0 +1,5 @@
+2026-10-10T14:00:00Z ERROR auth: KeyError: 'JWT_SECRET' missing configuration
+2026-10-10T14:00:01Z ERROR auth: KeyError: 'JWT_SECRET' missing configuration
+2026-10-10T14:00:02Z ERROR auth: KeyError: 'JWT_SECRET' missing configuration
+2026-10-10T14:00:03Z ERROR auth: KeyError: 'JWT_SECRET' missing configuration
+2026-10-10T14:00:04Z ERROR auth: KeyError: 'JWT_SECRET' missing configuration

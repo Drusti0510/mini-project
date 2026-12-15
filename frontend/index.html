@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRCAS — Incident Root Cause Analysis</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070c18;
+      --surface: #0f172a;
+      --subtle: #162033;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-btn: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --green: #4ade80;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --green-border: rgba(74, 222, 128, 0.28);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.28);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-border: rgba(248, 113, 113, 0.28);
+      --radius: 10px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(ellipse at 50% 0%, #0d172c 0%, #070c18 65%, #050914 100%);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    #tech-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: rgba(9, 15, 29, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    /* Slide-over drawer for Auth, History, Audit */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 320px;
+      max-width: 90vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .drawer-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Main layout */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    .page-header {
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .surface {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .form-step {
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .form-step:first-child {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+    .step-heading {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .step-sub {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+
+    .field-group { margin-bottom: 14px; }
+    label.field {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .tag-req { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .tag-opt { background: var(--subtle); color: var(--muted); }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .field-error { font-size: 0.82rem; color: var(--red); margin-top: 5px; font-weight: 500; }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: rgba(9, 15, 29, 0.86);
+      color: var(--text);
+    }
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      resize: vertical;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--accent-btn);
+      color: #ffffff;
+      border: 1px solid var(--accent-btn);
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.72);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--subtle); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* File meta & Review box */
+    .file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    .review-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .review-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .review-list li { margin-bottom: 3px; }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      padding: 4px 0;
+    }
+
+    /* Notices & Badges */
+    .notice {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.89rem;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+    .notice-ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .notice-warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .notice-err { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .pill-allowed { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .pill-needs_approval { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .pill-blocked { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(96, 165, 250, 0.35); }
+
+    /* Results */
+    .meter-track {
+      height: 8px;
+      background: var(--subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .meter-fill { height: 100%; background: var(--accent); }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 14px 0 18px;
+    }
+    .kv-label { font-size: 0.78rem; color: var(--muted); }
+    .kv-val { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .action-row:first-child { border-top: none; }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; }
+    pre { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; white-space: pre-wrap; }
+
+    .history-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .history-btn:hover { border-color: var(--accent); }
+
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+    }
+
+    /* Accessible Auth Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.68);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.55);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Welcome & Login Landing View (no nested cards) */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+      padding: 20px 0 32px;
+    }
+    .welcome-hero {
+      padding: 8px 4px;
+    }
+    .welcome-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .welcome-hero h1 {
+      margin: 0 0 12px;
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #f8fafc 20%, #93c5fd 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .welcome-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 22px;
+    }
+    .welcome-list {
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .welcome-list li {
+      padding-left: 14px;
+      border-left: 3px solid rgba(96, 165, 250, 0.55);
+      font-size: 0.92rem;
+    }
+    .welcome-auth-card {
+      margin-bottom: 0;
+    }
+    .landing-section {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .landing-section-head {
+      margin-bottom: 18px;
+    }
+    .landing-section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .landing-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .landing-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .landing-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(96, 165, 250, 0.42);
+      background: rgba(15, 23, 42, 0.88);
+    }
+    .landing-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .landing-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .landing-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .landing-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media (max-width: 820px) {
+      .landing-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .landing-specs-grid { grid-template-columns: 1fr; }
+    }
+    /* Drag-and-drop upload zone */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      background: rgba(9, 15, 29, 0.55);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dropzone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dropzone-copy {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    .dropzone-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    /* Creative Stage Completion Pipeline Tracker */
+    .stage-tracker {
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(2, 6, 23, 0.35);
+    }
+    .stage-tracker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .stage-tracker-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .stage-rail {
+      height: 3px;
+      background: var(--subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .stage-rail-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #38bdf8, #4ade80);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stage-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: rgba(9, 15, 29, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 11px;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stage-node:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: rgba(22, 32, 51, 0.8);
+    }
+    .stage-node.is-active {
+      border-color: rgba(96, 165, 250, 0.5);
+      background: rgba(30, 58, 138, 0.16);
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.15);
+    }
+    .stage-node.is-running {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: rgba(14, 116, 144, 0.18);
+      animation: ringPulse 1.6s ease-in-out infinite;
+    }
+    .stage-node.is-done {
+      border-color: rgba(74, 222, 128, 0.38);
+      background: rgba(22, 101, 52, 0.14);
+    }
+    .stage-node.is-warn {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(146, 64, 14, 0.16);
+    }
+    .stage-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+      color: var(--muted);
+      background: var(--surface);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .stage-node.is-active .stage-badge {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .stage-node.is-running .stage-badge {
+      border-color: #38bdf8;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+    }
+    .stage-node.is-done .stage-badge {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .stage-node.is-warn .stage-badge {
+      border-color: var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .stage-check {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 0;
+      animation: checkDraw 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .stage-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .stage-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    @keyframes checkDraw {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.28); }
+      50% { box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.06); }
+    }
+    @media (max-width: 780px) {
+      .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+    /* Animations & micro-interactions (honoring prefers-reduced-motion) */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+      animation: softPulse 3s ease-in-out infinite;
+    }
+
+    .surface {
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .surface:hover {
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+
+    #welcome-view.is-entering .welcome-hero > * {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #welcome-view.is-entering .welcome-hero > *:nth-child(2) { animation-delay: 0.05s; }
+    #welcome-view.is-entering .welcome-hero > *:nth-child(3) { animation-delay: 0.1s; }
+    #welcome-view.is-entering .welcome-hero > *:nth-child(4) { animation-delay: 0.15s; }
+    #welcome-view.is-entering .welcome-hero > *:nth-child(5) { animation-delay: 0.2s; }
+    #welcome-view.is-entering .welcome-auth-card {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+    #workspace-view.is-entering .page-header,
+    #workspace-view.is-entering .stage-tracker,
+    #workspace-view.is-entering #investigation-form {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #workspace-view.is-entering .stage-tracker { animation-delay: 0.05s; }
+    #workspace-view.is-entering #investigation-form { animation-delay: 0.1s; }
+
+    #results-area.is-revealed > * {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #results-area.is-revealed > *:nth-child(2) { animation-delay: 0.06s; }
+    #results-area.is-revealed > *:nth-child(3) { animation-delay: 0.12s; }
+    #results-area.is-revealed > *:nth-child(4) { animation-delay: 0.18s; }
+
+    .welcome-list li {
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .welcome-list li:hover {
+      transform: translateX(4px);
+      border-left-color: var(--accent);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    input[type="datetime-local"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.16);
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .history-btn,
+    .step-pill,
+    .tab {
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover:not(:disabled),
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:active:not(:disabled),
+    .btn-secondary:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+    .btn-primary.is-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary.is-loading::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .meter-fill {
+      transition: width 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-pane.active {
+      animation: fadeSlideUp 0.22s ease both;
+    }
+    .modal-backdrop.open .modal-panel {
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .toast {
+      animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Preset Switcher, Timeline SVG Chart, Markdown Export & Commit Diff Viewer */
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .preset-bar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .diag-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .timeline-box {
+      background: rgba(9, 15, 29, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 14px 0 16px;
+    }
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+    .timeline-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .timeline-svg {
+      width: 100%;
+      height: 118px;
+      display: block;
+      overflow: visible;
+    }
+    .file-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .file-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .diff-pre {
+      background: rgba(5, 9, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    .diff-line { display: block; white-space: pre; }
+    .diff-add { color: #4ade80; background: rgba(34, 197, 94, 0.08); }
+    .diff-del { color: #f87171; background: rgba(239, 68, 68, 0.08); }
+    .diff-hunk { color: #38bdf8; }
+
+    @media (max-width: 760px) {
+      .welcome-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 8px 0;
+      }
+      .welcome-hero h1 { font-size: 1.65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="tech-bg" aria-hidden="true"></canvas>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Clean slide-over Menu for Account, History & Audit -->
+  <aside class="drawer" id="drawer" aria-label="Account and history menu">
+    <div class="drawer-head">
+      <div>
+        <div class="brand">AIRCAS Menu</div>
+        <div class="hint" style="margin:0;">Account, history, and audit log</div>
+      </div>
+      <button type="button" class="btn-secondary" id="close-drawer" aria-label="Close menu">Close</button>
+    </div>
+
+    <div id="auth-panel"></div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Workspace</div>
+      <button type="button" class="btn-secondary" id="new-investigation-btn" style="width:100%;">Start new investigation</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Recent Investigations</div>
+      <div id="history-list" class="hint">Completed analyses will appear here.</div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Action Audit Log</div>
+      <div id="audit-list" class="hint">No actions executed yet.</div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-secondary" id="open-drawer" aria-controls="drawer" aria-expanded="false">Menu</button>
+      <span class="brand"><span class="brand-dot" aria-hidden="true"></span>AIRCAS</span>
+    </div>
+    <div class="topbar-right" id="topbar-auth-area">
+      <button type="button" class="btn-secondary" id="topbar-signin-btn">Sign in</button>
+      <button type="button" class="btn-secondary" id="topbar-signup-btn">Create account</button>
+      <button type="button" class="btn-secondary" id="export-btn" disabled>Download report</button>
+    </div>
+  </header>
+
+  <!-- Accessible Sign In / Create Account Modal -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="auth-modal-title" style="margin:0;font-size:1.15rem;">Account</h2>
+        <button type="button" class="btn-secondary" id="close-auth-modal" aria-label="Close sign in dialog">Close</button>
+      </div>
+      <div id="auth-modal-body"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- FIRST VIEW: Landing Page + Sign In / Create Account -->
+    <section id="welcome-view" aria-labelledby="welcome-title">
+      <div class="welcome-grid">
+        <div class="welcome-hero">
+          <div class="welcome-badges">
+            <span class="pill pill-blue">Welcome to AIRCAS</span>
+            <span class="tag tag-opt" style="margin:0;">Log Analysis · Git Correlation · Safety Gate</span>
+          </div>
+          <h1 id="welcome-title">Incident Root Cause Analysis</h1>
+          <p class="lead">Find out why a service is failing, see what changed right before errors began, and review safety-gated recovery actions with clear supporting evidence.</p>
+          <ul class="welcome-list">
+            <li><b>Read real logs &amp; stack traces</b><br/><span class="hint">Ingests plain text, CSV, JSON, JSONL, plus Python, Java, Node.js, and Go traces.</span></li>
+            <li><b>Correlate deploys, commits &amp; history</b><br/><span class="hint">Links failing stack frames to local Git history, release versions, and similar past outages.</span></li>
+            <li><b>Keep recovery actions safety-gated</b><br/><span class="hint">Anyone can investigate; mutating actions stay blocked until verified and approved by an On-Call Approver.</span></li>
+          </ul>
+          <div class="welcome-cta-row">
+            <button type="button" class="btn-primary" id="guest-continue-btn">Continue as guest (analysis only)</button>
+            <button type="button" class="btn-secondary" id="landing-demo-btn">Try sample incident</button>
+          </div>
+        </div>
+        <div class="surface welcome-auth-card" id="welcome-auth-panel"></div>
+      </div>
+
+      <section class="landing-section" aria-labelledby="landing-how-title">
+        <div class="landing-section-head">
+          <h2 id="landing-how-title">How AIRCAS investigates an outage</h2>
+          <p class="hint" style="margin:0;">A structured four-stage workflow designed for calm, repeatable incident triage.</p>
+        </div>
+        <div class="landing-flow-grid">
+          <div class="landing-card">
+            <span class="landing-step-num">1</span>
+            <h3>Describe incident</h3>
+            <p class="hint" style="margin:0;">Capture service name, environment, onset window, and user-facing symptoms.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-step-num">2</span>
+            <h3>Ingest evidence</h3>
+            <p class="hint" style="margin:0;">Drop or paste logs, attach a local Git folder, release time, or metrics summary.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-step-num">3</span>
+            <h3>Rank root causes</h3>
+            <p class="hint" style="margin:0;">Matches problem signatures, ranks failing frames, and computes heuristic confidence.</p>
+          </div>
+          <div class="landing-card">
+            <span class="landing-step-num">4</span>
+            <h3>Gate recovery</h3>
+            <p class="hint" style="margin:0;">Verifies safety checks and On-Call Approver role before executing mutating fixes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" aria-labelledby="landing-caps-title">
+        <div class="landing-section-head">
+          <h2 id="landing-caps-title">Built for accuracy and operational safety</h2>
+          <p class="hint" style="margin:0;">Every diagnosis reports ingestion quality, missing evidence, and verification questions.</p>
+        </div>
+        <div class="landing-specs-grid">
+          <div class="landing-card">
+            <h3>Transparent log quality</h3>
+            <p class="hint" style="margin:0;">Reports detected format, parsed line count, and unreadable lines up front so bad input never masquerades as a confident diagnosis.</p>
+          </div>
+          <div class="landing-card">
+            <h3>PII-redacted optional AI</h3>
+            <p class="hint" style="margin:0;">Masks emails, tokens, and sensitive fields before sending context to local Ollama, and falls back deterministically offline.</p>
+          </div>
+          <div class="landing-card">
+            <h3>Exportable audit &amp; reports</h3>
+            <p class="hint" style="margin:0;">Download JSON investigation reports and review recent investigations and executed actions from the slide-over Menu.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="landing-footer">
+        <span>AIRCAS · Automated Incident Root Cause Analysis System</span>
+        <span>Demo auth uses in-memory server sessions (<code>HttpOnly</code> cookie). Sign in or continue as guest to start.</span>
+      </footer>
+    </section>
+
+    <!-- MAIN WORKSPACE VIEW -->
+    <div id="workspace-view" style="display:none;">
+      <div class="page-header">
+        <h2 style="margin:0 0 6px;font-size:1.65rem;font-weight:700;letter-spacing:-0.02em;">Incident Investigation Workspace</h2>
+        <p class="lead">Describe what went wrong and attach your logs. AIRCAS checks error patterns, recent code changes, and past incidents, then suggests safe next steps.</p>
+      </div>
+      <section class="stage-tracker" id="stage-tracker" aria-label="Investigation progress stages">
+        <div class="stage-tracker-head">
+          <span class="stage-tracker-label">Investigation Pipeline Stages</span>
+          <span class="pill pill-blue" id="stage-count-badge">0 / 4 stages completed</span>
+        </div>
+        <div class="stage-rail" aria-hidden="true">
+          <div class="stage-rail-fill" id="stage-rail-fill"></div>
+        </div>
+        <div class="stage-grid" id="stage-grid"></div>
+      </section>
+
+      <div class="preset-bar" aria-label="Sample incident scenarios">
+        <span class="hint" style="margin:0;">Need test data? Load a sample scenario:</span>
+        <div class="preset-bar-actions">
+          <button type="button" class="btn-secondary" id="preset-report-btn">DB Pool Cascade</button>
+          <button type="button" class="btn-secondary" id="preset-payment-btn">Payment Outage</button>
+          <button type="button" class="btn-secondary" id="preset-clear-btn">Clear form</button>
+        </div>
+      </div>
+
+      <form class="surface" id="investigation-form" novalidate>
+      <!-- STEP 1 -->
+      <section class="form-step" aria-labelledby="step1-title">
+        <h2 class="step-heading" id="step1-title">1. Describe the incident</h2>
+        <p class="step-sub">Tell us which service is affected, when it happened, and what users are seeing.</p>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field" for="service-name">Service name <span class="tag tag-opt">Optional</span></label>
+            <input type="text" id="service-name" placeholder="e.g. payment-service, checkout, auth-api" />
+            <div class="hint">If omitted, AIRCAS reads the service name from your logs.</div>
+          </div>
+          <div class="field-group">
+            <label class="field" for="environment">Environment <span class="tag tag-opt">Optional</span></label>
+            <select id="environment">
+              <option value="production" selected>Production</option>
+              <option value="staging">Staging</option>
+              <option value="development">Development</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field-group">
+            <label class="field" for="incident-start">Incident start time <span class="tag tag-opt">Optional</span></label>
+            <input type="datetime-local" id="incident-start" />
+          </div>
+          <div class="field-group">
+            <label class="field" for="incident-end">Incident end time <span class="tag tag-opt">Optional</span></label>
+            <input type="datetime-local" id="incident-end" />
+          </div>
+          <div class="field-group">
+            <label class="field" for="incident-tz">Timezone <span class="tag tag-opt">Optional</span></label>
+            <select id="incident-tz">
+              <option value="UTC" selected>UTC</option>
+              <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+              <option value="America/New_York">America/New_York (ET)</option>
+              <option value="America/Los_Angeles">America/Los_Angeles (PT)</option>
+              <option value="Europe/London">Europe/London (UK)</option>
+            </select>
+          </div>
+        </div>
+        <div id="time-error" class="field-error" role="alert" style="display:none;margin-top:-8px;margin-bottom:12px;"></div>
+
+        <div class="field-group">
+          <label class="field" for="symptoms-input">Symptoms in plain English <span class="tag tag-req">Required if no logs</span></label>
+          <input type="text" id="symptoms-input" placeholder="e.g. Customers receive 500 timeout errors at checkout" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field" for="impact-level">Impact <span class="tag tag-opt">Optional</span></label>
+            <select id="impact-level">
+              <option value="partially_unavailable">Some features are failing</option>
+              <option value="unavailable">The service is completely down</option>
+              <option value="degraded">Slow responses or minor errors</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field" for="affected-users">Approximate users affected <span class="tag tag-opt">Optional</span></label>
+            <input type="number" id="affected-users" value="0" min="0" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:18px;flex-wrap:wrap;">
+          <label class="check-row"><input type="checkbox" id="business-critical" /> Business-critical service</label>
+          <label class="check-row"><input type="checkbox" id="data-loss" /> Data loss reported</label>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="form-step" aria-labelledby="step2-title">
+        <h2 class="step-heading" id="step2-title">2. Add evidence</h2>
+        <p class="step-sub">Upload a log file or paste logs/stack traces below. Accepted files: .log, .txt, .csv, .jsonl, .json.</p>
+
+        <div class="field-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <label class="field" for="logs-input" style="margin:0;">Logs or stack trace <span class="tag tag-req">Required if no symptoms</span></label>
+          </div>
+          <div id="log-dropzone" class="dropzone">
+            <div class="dropzone-copy">
+              <strong>Drop a log file here</strong> or browse from disk<br/>
+              <span>Supports <code>.log</code>, <code>.txt</code>, <code>.csv</code>, <code>.jsonl</code>, and <code>.json</code></span>
+            </div>
+            <label class="btn-secondary" style="cursor:pointer;">
+              Choose log file
+              <input type="file" id="file-log" accept=".log,.txt,.csv,.jsonl,.json" style="display:none;" />
+            </label>
+          </div>
+          <div id="log-upload-error" class="field-error" role="alert" style="display:none;margin-bottom:8px;"></div>
+          <div id="log-file-meta" style="display:none;"></div>
+          <textarea id="logs-input" rows="6" placeholder="Example: 2026-10-09T11:58:24Z ERROR payment-service: Database connection pool exhausted"></textarea>
+        </div>
+
+        <details id="more-evidence-details">
+          <summary>Add more evidence (repository, release/deployment, metrics, and past incidents)</summary>
+          <div style="padding-top:14px;">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field" for="repo-path">Local Git repository folder <span class="tag tag-opt">Optional</span></label>
+                <input type="text" id="repo-path" placeholder="e.g. C:\projects\payments-api" />
+                <div class="hint">Reads recent commits directly from this repository.</div>
+              </div>
+              <div class="field-group">
+                <label class="field" for="since-window">Git history time window <span class="tag tag-opt">Optional</span></label>
+                <select id="since-window">
+                  <option value="6 hours ago">Last 6 hours</option>
+                  <option value="24 hours ago" selected>Last 24 hours</option>
+                  <option value="7 days ago">Last 7 days</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field" for="release-version">Release / version <span class="tag tag-opt">Optional</span></label>
+                <input type="text" id="release-version" placeholder="e.g. v2.4.1 or build-108" />
+              </div>
+              <div class="field-group">
+                <label class="field" for="deployed-at">Deployment time <span class="tag tag-opt">Optional</span></label>
+                <input type="datetime-local" id="deployed-at" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field" for="metrics-summary">Metrics summary <span class="tag tag-opt">Optional</span></label>
+              <input type="text" id="metrics-summary" placeholder="e.g. DB pool usage 95%, p95 latency 4.2s, CPU 82%" />
+              <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;">
+                <label class="check-row"><input type="checkbox" id="have-metrics" /> Metrics graphs already reviewed</label>
+                <label class="check-row"><input type="checkbox" id="builtin-history" /> Search local past-incident store</label>
+                <label class="check-row"><input type="checkbox" id="use-ai" /> Use local Ollama AI summary (falls back safely if offline)</label>
+              </div>
+            </div>
+
+            <details id="advanced-json-details">
+              <summary>Advanced: Upload or paste raw Commits / Past Incidents JSON</summary>
+              <div class="grid-2" style="padding-top:12px;">
+                <div class="field-group">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                    <label class="field" for="commits-input" style="margin:0;">Commits JSON</label>
+                    <label class="btn-secondary" style="cursor:pointer;">Upload .json<input type="file" id="file-commits" accept=".json" style="display:none;" /></label>
+                  </div>
+                  <div id="commits-upload-error" class="field-error" role="alert" style="display:none;margin-bottom:6px;"></div>
+                  <div id="commits-file-meta" style="display:none;"></div>
+                  <textarea id="commits-input" rows="4" placeholder='[{"sha":"...","message":"...","files":["..."],"committed_at":"..."}]'></textarea>
+                </div>
+                <div class="field-group">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                    <label class="field" for="incidents-input" style="margin:0;">Past Incidents JSON</label>
+                    <label class="btn-secondary" style="cursor:pointer;">Upload .json<input type="file" id="file-incidents" accept=".json" style="display:none;" /></label>
+                  </div>
+                  <div id="incidents-upload-error" class="field-error" role="alert" style="display:none;margin-bottom:6px;"></div>
+                  <div id="incidents-file-meta" style="display:none;"></div>
+                  <textarea id="incidents-input" rows="4" placeholder='[{"id":"INC-1","title":"...","symptoms":"...","root_cause":"...","category":"...","fix":"..."}]'></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+        </details>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="form-step" aria-labelledby="step3-title">
+        <h2 class="step-heading" id="step3-title">3. Review and analyze</h2>
+        <p class="step-sub">Confirm your selected inputs before starting the analysis.</p>
+
+        <div class="review-box" id="review-summary"></div>
+        <div id="form-error" role="alert"></div>
+
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <button type="submit" class="btn-primary" id="run-btn">Analyze incident</button>
+          <span class="hint">Confidence scores are heuristic estimates based on available evidence, not probabilities.</span>
+        </div>
+      </section>
+    </form>
+
+    <!-- RESULTS -->
+    <div id="results-area" style="display:none;" aria-live="polite">
+      <!-- Log-ingestion quality -->
+      <div id="ingest-quality-area"></div>
+
+      <!-- Diagnosis surface -->
+      <section class="surface" aria-labelledby="diagnosis-heading">
+        <div class="diag-head-row">
+          <h2 id="diagnosis-heading" class="step-heading" style="margin:0;">Diagnosis</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="print-report-btn" disabled>Print / Save PDF</button>
+            <button type="button" class="btn-secondary" id="download-html-btn" disabled>Export HTML</button>
+            <button type="button" class="btn-secondary" id="download-txt-btn" disabled>Export .txt</button>
+            <button type="button" class="btn-secondary" id="copy-md-btn" disabled>Copy Markdown</button>
+            <button type="button" class="btn-secondary" id="download-md-btn" disabled>Export .md</button>
+          </div>
+        </div>
+        <div id="diagnosis-content"></div>
+      </section>
+
+      <!-- Separate Recovery Actions surface -->
+      <section class="surface" aria-labelledby="actions-heading">
+        <h2 id="actions-heading" class="step-heading">Recovery Actions</h2>
+        <p class="step-sub">Mutating actions remain locked until all safety checks and human approver sign-off are satisfied.</p>
+        <div id="actions-content"></div>
+      </section>
+
+      <!-- Supporting Details tabs -->
+      <section class="surface" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="step-heading" style="margin-bottom:12px;">Supporting Details</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="report">Readable Report</button>
+          <button type="button" class="tab" data-tab="logs">Log Messages</button>
+          <button type="button" class="tab" data-tab="changes">Code Changes &amp; Past Incidents</button>
+          <button type="button" class="tab" data-tab="raw">Raw JSON</button>
+        </div>
+        <div class="tab-pane active" id="tab-report"></div>
+        <div class="tab-pane" id="tab-logs"></div>
+        <div class="tab-pane" id="tab-changes"></div>
+        <div class="tab-pane" id="tab-raw"></div>
+      </section>
+    </div>
+    </div><!-- /#workspace-view -->
+  </main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+    const ALLOWED_LOG_EXTS = [".log", ".txt", ".csv", ".jsonl", ".json"];
+
+    let lastResult = null;
+    let currentUser = null;
+    let authTab = "login";
+    let guestEntered = false;
+    let safetyState = { deployment_verified: false, dry_run_reviewed: false };
+    const uploadedMeta = { log: null, commits: null, incidents: null };
+    const checkedQuestions = new Set();
+    const runHistory = [];
+
+    const ACTION_LABELS = {
+      verify_deployment: "Check which version is currently running",
+      check_pool_metrics: "Check database connection usage",
+      restart_service: "Restart the service (temporary relief)",
+      rollback_deployment: "Roll back the latest deployment",
+      rollback_db_migration: "Roll back a database schema change",
+    };
+
+    const REASON_LABELS = {
+      deployment_verified: "Confirm which version is currently running",
+      suspect_before_onset: "Confirm the suspect change deployed before errors began",
+      dry_run_reviewed: "Confirm you reviewed a dry run",
+      human_approval: "Sign in as an On-Call Approver in the Menu",
+      high_risk: "Blocked: high-risk action cannot run automatically",
+    };
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+    }
+
+    function showToast(msg) {
+      const t = document.createElement("div");
+      t.className = "toast";
+      t.textContent = msg;
+      el("toast-stack").appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function fileExt(name) {
+      const idx = name.lastIndexOf(".");
+      return idx >= 0 ? name.slice(idx).toLowerCase() : "";
+    }
+
+    // Drawer controls
+    function openDrawer() {
+      el("drawer").classList.add("open");
+      el("backdrop").classList.add("open");
+      el("open-drawer").setAttribute("aria-expanded", "true");
+    }
+    function closeDrawer() {
+      el("drawer").classList.remove("open");
+      el("backdrop").classList.remove("open");
+      el("open-drawer").setAttribute("aria-expanded", "false");
+    }
+    el("open-drawer").addEventListener("click", openDrawer);
+    el("close-drawer").addEventListener("click", closeDrawer);
+    el("backdrop").addEventListener("click", closeDrawer);
+
+    function openAuthModal(mode = "login") {
+      authTab = mode;
+      renderAuthPanel();
+      el("auth-modal").classList.add("open");
+      setTimeout(() => {
+        const inp = el("modal-auth-user");
+        if (inp) inp.focus();
+      }, 20);
+    }
+    function closeAuthModal() {
+      el("auth-modal").classList.remove("open");
+    }
+    el("close-auth-modal").addEventListener("click", closeAuthModal);
+    el("auth-modal").addEventListener("click", (e) => {
+      if (e.target === el("auth-modal")) closeAuthModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (el("auth-modal").classList.contains("open")) closeAuthModal();
+        else if (el("drawer").classList.contains("open")) closeDrawer();
+      }
+    });
+
+    // Auth & Audit
+    function updatePageView() {
+      const showWorkspace = Boolean(currentUser) || guestEntered;
+      const wView = el("welcome-view");
+      const wsView = el("workspace-view");
+      wView.style.display = showWorkspace ? "none" : "block";
+      wsView.style.display = showWorkspace ? "block" : "none";
+      const target = showWorkspace ? wsView : wView;
+      target.classList.remove("is-entering");
+      void target.offsetWidth;
+      target.classList.add("is-entering");
+      renderAuthPanel();
+    }
+
+    el("guest-continue-btn").onclick = () => {
+      guestEntered = true;
+      updatePageView();
+    };
+
+    async function loadPreset(presetName, autoRun = false, triggerBtn = null, idleLabel = "") {
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = "Loading...";
+      }
+      try {
+        const res = await fetch(`/presets/${encodeURIComponent(presetName)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Could not load sample preset");
+        guestEntered = true;
+        updatePageView();
+        resetForm();
+        el("service-name").value = data.incident?.service || (presetName === "payment" ? "payment-service" : "Payment service");
+        el("environment").value = "production";
+        el("symptoms-input").value = presetName === "payment"
+          ? "Checkout requests throwing intermittent upstream timeouts and connection pool errors."
+          : "Checkout requests failing with database connection pool timeouts after recent release.";
+        el("logs-input").value = data.logs || "";
+        el("affected-users").value = data.incident?.affected_users || 0;
+        el("impact-level").value = data.incident?.service_status || "partially_unavailable";
+        el("business-critical").checked = Boolean(data.incident?.business_critical);
+        el("data-loss").checked = Boolean(data.incident?.data_loss);
+        if (data.commits) el("commits-input").value = JSON.stringify(data.commits, null, 2);
+        if (data.past_incidents) el("incidents-input").value = JSON.stringify(data.past_incidents, null, 2);
+        updateReviewSummary();
+        showToast(autoRun ? "Sample incident loaded — running analysis" : `Loaded "${presetName}" sample scenario`);
+        if (autoRun) await runInvestigation({ saveHistory: true });
+      } catch (err) {
+        showToast(err.message || "Could not load sample incident");
+      } finally {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          if (idleLabel) triggerBtn.textContent = idleLabel;
+        }
+      }
+    }
+
+    if (el("landing-demo-btn")) {
+      el("landing-demo-btn").onclick = () => loadPreset("report", true, el("landing-demo-btn"), "Try sample incident");
+    }
+    if (el("preset-report-btn")) {
+      el("preset-report-btn").onclick = () => loadPreset("report", false, el("preset-report-btn"), "DB Pool Cascade");
+    }
+    if (el("preset-payment-btn")) {
+      el("preset-payment-btn").onclick = () => loadPreset("payment", false, el("preset-payment-btn"), "Payment Outage");
+    }
+    if (el("preset-clear-btn")) {
+      el("preset-clear-btn").onclick = () => {
+        resetForm();
+        showToast("Cleared form inputs");
+      };
+    }
+
+    async function refreshAuth() {
+      const res = await fetch("/auth/me");
+      const data = await res.json();
+      currentUser = data.authenticated ? data.user : null;
+      updatePageView();
+      if (lastResult) await runInvestigation({ saveHistory: false });
+    }
+
+    function buildAuthMarkup(prefix) {
+      return `
+        <div style="display:flex;gap:6px;margin-bottom:14px;">
+          <button type="button" class="btn-secondary" id="${prefix}-sw-login" style="flex:1;${authTab === "login" ? "border-color:var(--accent);color:var(--accent);" : ""}">Sign in</button>
+          <button type="button" class="btn-secondary" id="${prefix}-sw-signup" style="flex:1;${authTab === "signup" ? "border-color:var(--accent);color:var(--accent);" : ""}">Create account</button>
+        </div>
+        <form id="${prefix}-auth-form" novalidate>
+          <div id="${prefix}-auth-err" class="field-error" role="alert" style="margin-bottom:8px;"></div>
+          <div class="field-group">
+            <label class="field" for="${prefix}-auth-user">Username</label>
+            <input type="text" id="${prefix}-auth-user" autocomplete="username" placeholder="At least 2 characters" />
+          </div>
+          ${authTab === "signup" ? `
+            <div class="field-group">
+              <label class="field" for="${prefix}-auth-display">Display name <span class="tag tag-opt">Optional</span></label>
+              <input type="text" id="${prefix}-auth-display" placeholder="e.g. Jordan (On-Call)" />
+            </div>` : ""}
+          <div class="field-group">
+            <label class="field" for="${prefix}-auth-pass">Password</label>
+            <input type="password" id="${prefix}-auth-pass" autocomplete="${authTab === "login" ? "current-password" : "new-password"}" placeholder="At least 4 characters" />
+          </div>
+          ${authTab === "signup" ? `
+            <div class="field-group">
+              <label class="field" for="${prefix}-auth-role">Role</label>
+              <select id="${prefix}-auth-role">
+                <option value="viewer">Viewer (investigate &amp; run read-only checks)</option>
+                <option value="approver">On-Call Approver (can approve recovery actions)</option>
+              </select>
+            </div>` : ""}
+          <button type="submit" class="btn-primary" style="width:100%;">${authTab === "login" ? "Sign in" : "Create account"}</button>
+        </form>
+        <p class="hint" style="margin:12px 0 0;">
+          Demo authentication uses server-side in-memory sessions (HttpOnly cookie; no secrets stored in browser storage). Sessions reset when the server restarts and are not for production use.
+        </p>
+      `;
+    }
+
+    function wireAuthForm(prefix) {
+      el(`${prefix}-sw-login`).onclick = () => { authTab = "login"; renderAuthPanel(); };
+      el(`${prefix}-sw-signup`).onclick = () => { authTab = "signup"; renderAuthPanel(); };
+      el(`${prefix}-auth-form`).onsubmit = async (e) => {
+        e.preventDefault();
+        const u = el(`${prefix}-auth-user`).value.trim();
+        const p = el(`${prefix}-auth-pass`).value;
+        const errBox = el(`${prefix}-auth-err`);
+        errBox.textContent = "";
+        if (u.length < 2 || p.length < 4) {
+          errBox.textContent = "Username must be at least 2 characters and password at least 4 characters.";
+          return;
+        }
+        if (authTab === "login") return doLogin(u, p, errBox);
+        const display = el(`${prefix}-auth-display`).value.trim() || null;
+        const r = await fetch("/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: u, password: p, display_name: display, role: el(`${prefix}-auth-role`).value }),
+        });
+        const d = await r.json();
+        if (!r.ok) { errBox.textContent = d.detail || "Could not create account"; return; }
+        closeAuthModal();
+        showToast("Account created and signed in");
+        await refreshAuth();
+      };
+    }
+
+    function renderAuthPanel() {
+      const topRight = el("topbar-auth-area");
+      const exportDisabled = !lastResult ? "disabled" : "";
+      if (currentUser) {
+        const isApprover = currentUser.role === "approver";
+        topRight.innerHTML = `
+          <span class="hint" style="margin:0;">Signed in as <b>${esc(currentUser.display_name)}</b></span>
+          <span class="pill ${isApprover ? "pill-allowed" : "pill-blue"}">${isApprover ? "Approver" : "Viewer"}</span>
+          <button type="button" class="btn-secondary" id="topbar-signout-btn">Sign out</button>
+          <button type="button" class="btn-secondary" id="export-btn" ${exportDisabled}>Download JSON</button>
+        `;
+        el("topbar-signout-btn").onclick = doLogout;
+        el("auth-panel").innerHTML = `
+          <div style="font-weight:700;font-size:0.95rem;">${esc(currentUser.display_name)}</div>
+          <div class="hint" style="margin:2px 0 8px;">Username: <code>${esc(currentUser.username)}</code></div>
+          <div style="margin-bottom:10px;">
+            <span class="pill ${isApprover ? "pill-allowed" : "pill-blue"}">${isApprover ? "On-Call Approver" : "Read-only Viewer"}</span>
+          </div>
+          <button type="button" class="btn-secondary" id="logout-btn" style="width:100%;">Sign out</button>
+        `;
+        el("logout-btn").onclick = doLogout;
+      } else {
+        const inWorkspace = guestEntered;
+        topRight.innerHTML = inWorkspace ? `
+          <button type="button" class="btn-secondary" id="topbar-welcome-btn">Welcome</button>
+          <button type="button" class="btn-secondary" id="topbar-signin-btn">Sign in</button>
+          <button type="button" class="btn-secondary" id="topbar-signup-btn">Create account</button>
+          <button type="button" class="btn-secondary" id="export-btn" ${exportDisabled}>Download JSON</button>
+        ` : "";
+        if (el("topbar-welcome-btn")) {
+          el("topbar-welcome-btn").onclick = () => { guestEntered = false; updatePageView(); };
+          el("topbar-signin-btn").onclick = () => openAuthModal("login");
+          el("topbar-signup-btn").onclick = () => openAuthModal("signup");
+        }
+        el("auth-panel").innerHTML = `
+          <p class="hint" style="margin:0 0 10px;">Sign in to approve recovery actions. Incident analysis works without signing in.</p>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-primary" id="drawer-signin-btn" style="flex:1;padding:8px 10px;font-size:0.84rem;">Sign in</button>
+            <button type="button" class="btn-secondary" id="drawer-signup-btn" style="flex:1;">Create account</button>
+          </div>
+        `;
+        el("drawer-signin-btn").onclick = () => { closeDrawer(); openAuthModal("login"); };
+        el("drawer-signup-btn").onclick = () => { closeDrawer(); openAuthModal("signup"); };
+        el("welcome-auth-panel").innerHTML = buildAuthMarkup("welcome");
+        wireAuthForm("welcome");
+      }
+      wireExportBtn();
+
+      // Modal body
+      el("auth-modal-title").textContent = authTab === "login" ? "Sign in to AIRCAS" : "Create a demo account";
+      el("auth-modal-body").innerHTML = buildAuthMarkup("modal");
+      wireAuthForm("modal");
+    }
+
+    async function doLogout() {
+      await fetch("/auth/logout", { method: "POST" });
+      guestEntered = false;
+      showToast("Signed out");
+      await refreshAuth();
+    }
+
+    async function doLogin(username, password, errBox) {
+      const r = await fetch("/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const d = await r.json();
+      if (!r.ok) {
+        if (errBox) errBox.textContent = d.detail || "Invalid username or password";
+        return;
+      }
+      closeAuthModal();
+      showToast(`Signed in as ${d.user.display_name}`);
+      await refreshAuth();
+    }
+
+    async function refreshAudit() {
+      const res = await fetch("/audit");
+      const data = await res.json();
+      const entries = data.entries || [];
+      el("audit-list").innerHTML = entries.length
+        ? entries.slice(0, 8).map((e) => `<div style="margin-bottom:8px;font-size:0.82rem;"><b>${esc(ACTION_LABELS[e.action] || e.action)}</b><br/><span class="hint">${esc(e.ts)} by ${esc(e.actor)}</span></div>`).join("")
+        : '<span class="hint">No actions executed yet.</span>';
+    }
+
+    function renderHistoryList() {
+      el("history-list").innerHTML = runHistory.length
+        ? runHistory.map((item, idx) => `
+            <button type="button" class="history-btn" onclick="restoreHistory(${idx})">
+              <b>${esc(item.service)}</b> · ${esc(item.time)}<br/>
+              <span class="hint">${esc(item.headline)}</span>
+            </button>`).join("")
+        : '<span class="hint">Completed analyses will appear here.</span>';
+    }
+
+    window.restoreHistory = (idx) => {
+      const item = runHistory[idx];
+      if (!item) return;
+      lastResult = item.result;
+      const area = el("results-area");
+      area.style.display = "block";
+      area.classList.remove("is-revealed");
+      void area.offsetWidth;
+      area.classList.add("is-revealed");
+      el("export-btn").disabled = false;
+      renderResult(item.result);
+      closeDrawer();
+      showToast("Restored earlier investigation");
+    };
+
+    // File uploads with strict format check + replace/remove feedback
+    function renderFileMeta(key, metaId, inputId, targetId, errId) {
+      const file = uploadedMeta[key];
+      const box = el(metaId);
+      if (!file) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        updateReviewSummary();
+        return;
+      }
+      box.style.display = "flex";
+      box.className = "file-bar";
+      box.innerHTML = `
+        <div><b>${esc(file.name)}</b> <span class="hint">(${formatBytes(file.size)})</span></div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" data-replace="${inputId}">Replace</button>
+          <button type="button" class="btn-secondary" data-remove="${inputId}">Remove</button>
+        </div>
+      `;
+      box.querySelector(`[data-replace="${inputId}"]`).onclick = () => el(inputId).click();
+      box.querySelector(`[data-remove="${inputId}"]`).onclick = () => {
+        uploadedMeta[key] = null;
+        el(inputId).value = "";
+        el(targetId).value = "";
+        const errBox = el(errId);
+        if (errBox) { errBox.style.display = "none"; errBox.textContent = ""; }
+        renderFileMeta(key, metaId, inputId, targetId, errId);
+      };
+      updateReviewSummary();
+    }
+
+    function wireUpload(key, inputId, targetId, metaId, allowedExts, errId, dropzoneId) {
+      async function handleFile(file) {
+        if (!file) return;
+        const errBox = el(errId);
+        errBox.style.display = "none";
+        errBox.textContent = "";
+
+        const ext = fileExt(file.name);
+        if (!allowedExts.includes(ext)) {
+          el(inputId).value = "";
+          uploadedMeta[key] = null;
+          renderFileMeta(key, metaId, inputId, targetId, errId);
+          errBox.textContent = `Unsupported file "${file.name}". Supported formats: ${allowedExts.join(", ")}.`;
+          errBox.style.display = "block";
+          return;
+        }
+        el(targetId).value = await file.text();
+        uploadedMeta[key] = { name: file.name, size: file.size };
+        renderFileMeta(key, metaId, inputId, targetId, errId);
+      }
+
+      el(inputId).addEventListener("change", (e) => handleFile(e.target.files[0]));
+
+      const dz = dropzoneId ? el(dropzoneId) : null;
+      if (dz) {
+        ["dragenter", "dragover"].forEach((evt) => {
+          dz.addEventListener(evt, (e) => { e.preventDefault(); dz.classList.add("drag-over"); });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+          dz.addEventListener(evt, (e) => { e.preventDefault(); dz.classList.remove("drag-over"); });
+        });
+        dz.addEventListener("drop", (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          handleFile(file);
+        });
+      }
+    }
+
+    wireUpload("log", "file-log", "logs-input", "log-file-meta", ALLOWED_LOG_EXTS, "log-upload-error", "log-dropzone");
+    wireUpload("commits", "file-commits", "commits-input", "commits-file-meta", [".json"], "commits-upload-error");
+    wireUpload("incidents", "file-incidents", "incidents-input", "incidents-file-meta", [".json"], "incidents-upload-error");
+
+    function validateTimes() {
+      const start = el("incident-start").value;
+      const end = el("incident-end").value;
+      const errBox = el("time-error");
+      if (start && end && end < start) {
+        errBox.textContent = "Incident end time must be after the start time.";
+        errBox.style.display = "block";
+        return false;
+      }
+      errBox.style.display = "none";
+      errBox.textContent = "";
+      return true;
+    }
+
+    function updateReviewSummary() {
+      validateTimes();
+      const svc = el("service-name").value.trim() || "Auto-detect from logs";
+      const env = el("environment").value;
+      const tz = el("incident-tz").value;
+      const start = el("incident-start").value;
+      const end = el("incident-end").value;
+      const symptoms = el("symptoms-input").value.trim();
+      const logs = el("logs-input").value.trim();
+      const repo = el("repo-path").value.trim();
+      const rel = el("release-version").value.trim();
+      const dep = el("deployed-at").value;
+      const metrics = el("metrics-summary").value.trim();
+
+      const items = [];
+      items.push(`<b>Incident:</b> ${esc(svc)} in <code>${esc(env)}</code>` + (start || end ? ` (${esc(start || "...")} to ${esc(end || "...")} ${esc(tz)})` : ""));
+      items.push(`<b>Symptoms:</b> ${symptoms ? "Provided" : "Not provided"}`);
+      if (uploadedMeta.log) {
+        items.push(`<b>Logs:</b> File <code>${esc(uploadedMeta.log.name)}</code> (${formatBytes(uploadedMeta.log.size)})`);
+      } else {
+        items.push(`<b>Logs:</b> ${logs ? `Pasted (${logs.split(/\r?\n/).length} line(s))` : "None"}`);
+      }
+
+      const extras = [];
+      if (repo) extras.push(`Git repo (${el("since-window").value})`);
+      if (rel || dep) extras.push(`Release ${rel || "unspecified"}`);
+      if (metrics || el("have-metrics").checked) extras.push("Metrics");
+      if (el("builtin-history").checked || uploadedMeta.incidents || el("incidents-input").value.trim()) extras.push("Past incidents");
+      if (uploadedMeta.commits || el("commits-input").value.trim()) extras.push("Commits JSON");
+      if (el("use-ai").checked) extras.push("Local Ollama AI");
+      items.push(`<b>Optional evidence:</b> ${extras.length ? esc(extras.join(", ")) : "None"}`);
+
+      el("review-summary").innerHTML = `<b>Selected inputs</b><ul class="review-list">${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+      renderStageTracker(false);
+    }
+
+    function renderStageTracker(isRunning = false) {
+      const grid = el("stage-grid");
+      const badge = el("stage-count-badge");
+      const rail = el("stage-rail-fill");
+      if (!grid || !badge || !rail) return;
+
+      const svc = el("service-name").value.trim();
+      const env = el("environment").value;
+      const symptoms = el("symptoms-input").value.trim();
+      const logs = el("logs-input").value.trim();
+      const hasIncident = Boolean(symptoms || svc || el("incident-start").value);
+      const hasEvidence = Boolean(logs || uploadedMeta.log || el("repo-path").value.trim() || el("commits-input").value.trim());
+
+      const ing = lastResult?.ingest_report || null;
+      const reliable = lastResult ? ing?.reliable !== false : false;
+      const top = lastResult?.hypotheses?.[0] || null;
+      const analyzed = Boolean(lastResult);
+
+      const stages = [
+        {
+          num: 1,
+          title: "Describe Incident",
+          target: "step1-title",
+          state: hasIncident ? "is-done" : "is-active",
+          meta: hasIncident ? `${svc || env} context set` : "Add service or symptoms",
+        },
+        {
+          num: 2,
+          title: "Attach Evidence",
+          target: "step2-title",
+          state: hasEvidence ? "is-done" : (hasIncident ? "is-active" : ""),
+          meta: uploadedMeta.log
+            ? `${uploadedMeta.log.name}`
+            : (logs ? `${logs.split(/\r?\n/).length} log line(s)` : "Upload or paste logs"),
+        },
+        {
+          num: 3,
+          title: "Run RCA Engine",
+          target: "step3-title",
+          state: isRunning
+            ? "is-running"
+            : (analyzed ? (reliable ? "is-done" : "is-warn") : ((hasIncident || hasEvidence) ? "is-active" : "")),
+          meta: isRunning
+            ? "Parsing logs & commits..."
+            : (analyzed
+                ? (reliable ? `Parsed ${ing?.parsed_records ?? 0} (${ing?.detected_format || "log"})` : "No readable lines parsed")
+                : "Ready to analyze"),
+        },
+        {
+          num: 4,
+          title: "Diagnosis & Actions",
+          target: analyzed ? "results-area" : "step3-title",
+          state: analyzed && reliable
+            ? "is-done"
+            : (analyzed ? "is-warn" : ""),
+          meta: analyzed
+            ? (!reliable
+                ? "Withheld (unreadable logs)"
+                : (top ? `${top.title.slice(0, 26)}${top.title.length > 26 ? "..." : ""}` : "Unclassified (low match)"))
+            : "Awaiting results",
+        },
+      ];
+
+      const completed = stages.filter((s) => s.state === "is-done").length;
+      const pct = Math.round(((completed + (isRunning ? 0.5 : 0)) / stages.length) * 100);
+      rail.style.width = `${pct}%`;
+      badge.textContent = `${completed} / ${stages.length} stages completed`;
+      badge.className = `pill ${completed === stages.length ? "pill-allowed" : "pill-blue"}`;
+
+      const checkSvg = '<svg class="stage-check" viewBox="0 0 16 16" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
+      grid.innerHTML = stages.map((s) => `
+        <button type="button" class="stage-node ${s.state}" data-stage-target="${s.target}">
+          <span class="stage-badge" aria-hidden="true">${s.state === "is-done" ? checkSvg : (s.state === "is-warn" ? "!" : s.num)}</span>
+          <span>
+            <div class="stage-title">${s.title}</div>
+            <div class="stage-meta">${esc(s.meta)}</div>
+          </span>
+        </button>
+      `).join("");
+
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      grid.querySelectorAll("[data-stage-target]").forEach((btn) => {
+        btn.onclick = () => {
+          const targetEl = el(btn.dataset.stageTarget);
+          if (targetEl && targetEl.offsetParent !== null) {
+            targetEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          }
+        };
+      });
+    }
+
+    [
+      "service-name", "environment", "incident-start", "incident-end", "incident-tz",
+      "symptoms-input", "logs-input", "repo-path", "since-window", "release-version",
+      "deployed-at", "metrics-summary", "have-metrics", "builtin-history", "use-ai",
+      "commits-input", "incidents-input"
+    ].forEach((id) => {
+      el(id).addEventListener("input", updateReviewSummary);
+      el(id).addEventListener("change", updateReviewSummary);
+    });
+
+    function resetForm() {
+      el("investigation-form").reset();
+      uploadedMeta.log = null;
+      uploadedMeta.commits = null;
+      uploadedMeta.incidents = null;
+      renderFileMeta("log", "log-file-meta", "file-log", "logs-input", "log-upload-error");
+      renderFileMeta("commits", "commits-file-meta", "file-commits", "commits-input", "commits-upload-error");
+      renderFileMeta("incidents", "incidents-file-meta", "file-incidents", "incidents-input", "incidents-upload-error");
+      el("form-error").innerHTML = "";
+      el("results-area").style.display = "none";
+      el("export-btn").disabled = true;
+      ["copy-md-btn", "download-md-btn", "download-html-btn", "download-txt-btn", "print-report-btn"].forEach((id) => {
+        if (el(id)) el(id).disabled = true;
+      });
+      lastResult = null;
+      lastActionNotice = null;
+      updateReviewSummary();
+    }
+
+    el("new-investigation-btn").onclick = () => {
+      resetForm();
+      closeDrawer();
+    };
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        el("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function confidenceLabel(c) {
+      const pct = Math.round(c * 100);
+      return `Heuristic estimate: ${pct}% (not a probability)`;
+    }
+    function friendlyKind(kind) {
+      return { log: "Logs", change: "Code change", history: "Past incident" }[kind] || kind;
+    }
+    function friendlyStatus(status) {
+      return { allowed: "Allowed", needs_approval: "Needs approval", blocked: "Blocked" }[status] || status;
+    }
+    function friendlyReason(raw) {
+      const prefix = raw.split(":")[0];
+      if (REASON_LABELS[prefix]) return REASON_LABELS[prefix];
+      if (prefix === "confidence") return raw.replace("confidence:", "Requires higher heuristic score (") + ")";
+      if (prefix === "cooldown") return "Cooldown active — wait before repeating";
+      return raw;
+    }
+
+    let lastActionNotice = null;
+
+    async function runInvestigation(opts = { saveHistory: true }) {
+      el("form-error").innerHTML = "";
+      if (opts.saveHistory) lastActionNotice = null;
+      if (!validateTimes()) {
+        el("form-error").innerHTML = '<div class="notice notice-err">Please fix the incident start/end time before analyzing.</div>';
+        return;
+      }
+
+      const logs = el("logs-input").value;
+      const symptoms = el("symptoms-input").value.trim();
+      if (!logs.trim() && !symptoms) {
+        el("form-error").innerHTML = '<div class="notice notice-warn">Enter plain-English symptoms or provide logs to analyze.</div>';
+        return;
+      }
+
+      let commits = null;
+      let pastIncidents = null;
+      try {
+        if (el("commits-input").value.trim()) commits = JSON.parse(el("commits-input").value);
+        if (el("incidents-input").value.trim()) pastIncidents = JSON.parse(el("incidents-input").value);
+      } catch (err) {
+        el("form-error").innerHTML = `<div class="notice notice-err">Invalid JSON in Advanced inputs: ${esc(err.message)}</div>`;
+        return;
+      }
+
+      const payload = {
+        logs,
+        symptoms: symptoms || null,
+        service: el("service-name").value.trim() || null,
+        environment: el("environment").value,
+        incident_start: el("incident-start").value || null,
+        incident_end: el("incident-end").value || null,
+        timezone: el("incident-tz").value || "UTC",
+        release_version: el("release-version").value.trim() || null,
+        deployed_at: el("deployed-at").value || null,
+        metrics_summary: el("metrics-summary").value.trim() || null,
+        commits,
+        past_incidents: pastIncidents,
+        repo_path: el("repo-path").value.trim() || null,
+        since: el("since-window").value,
+        use_builtin_history: el("builtin-history").checked,
+        have_metrics: el("have-metrics").checked,
+        use_ai: el("use-ai").checked,
+        deployment_verified: safetyState.deployment_verified,
+        dry_run_reviewed: safetyState.dry_run_reviewed,
+        incident: {
+          service: el("service-name").value.trim() || "App",
+          environment: el("environment").value,
+          affected_users: Number(el("affected-users").value) || 0,
+          service_status: el("impact-level").value,
+          business_critical: el("business-critical").checked,
+          data_loss: el("data-loss").checked,
+        },
+      };
+
+      el("run-btn").disabled = true;
+      el("run-btn").classList.add("is-loading");
+      el("run-btn").textContent = "Analyzing...";
+      renderStageTracker(true);
+      try {
+        const res = await fetch("/investigate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Could not analyze incident");
+        lastResult = data;
+        const area = el("results-area");
+        area.style.display = "block";
+        area.classList.remove("is-revealed");
+        void area.offsetWidth;
+        area.classList.add("is-revealed");
+        el("export-btn").disabled = false;
+        if (opts.saveHistory) {
+          runHistory.unshift({
+            service: data.service || "Unknown service",
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            headline: data.hypotheses?.[0]?.title || "Unclassified / no match",
+            result: data,
+          });
+          if (runHistory.length > 6) runHistory.pop();
+          renderHistoryList();
+        }
+        renderResult(data);
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        area.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      } catch (err) {
+        el("form-error").innerHTML = `<div class="notice notice-err">${esc(err.message)}</div>`;
+      } finally {
+        el("run-btn").disabled = false;
+        el("run-btn").classList.remove("is-loading");
+        el("run-btn").textContent = "Analyze incident";
+        renderStageTracker(false);
+      }
+    }
+
+    el("investigation-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runInvestigation({ saveHistory: true });
+    });
+
+    async function executeAction(actionKey, confidence, deployedBeforeOnset, service) {
+      const feedbackEl = el("actions-feedback");
+      try {
+        const res = await fetch("/actions/execute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action_key: actionKey,
+            confidence,
+            deployed_before_onset: deployedBeforeOnset,
+            service,
+            deployment_verified: safetyState.deployment_verified,
+            dry_run_reviewed: safetyState.dry_run_reviewed,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = data.detail || "Action blocked";
+          lastActionNotice = { ok: false, text: msg };
+          if (feedbackEl) feedbackEl.innerHTML = `<div class="notice notice-err" style="margin-bottom:12px;">${esc(msg)}</div>`;
+          return;
+        }
+        const label = ACTION_LABELS[actionKey] || actionKey;
+        lastActionNotice = { ok: true, text: `${label}: ${data.output || "completed"} (recorded in audit log)` };
+        showToast("Executed: " + label);
+        await refreshAudit();
+        await runInvestigation({ saveHistory: false });
+      } catch (err) {
+        const msg = err.message || "Could not execute action";
+        lastActionNotice = { ok: false, text: msg };
+        if (feedbackEl) feedbackEl.innerHTML = `<div class="notice notice-err" style="margin-bottom:12px;">${esc(msg)}</div>`;
+      }
+    }
+
+    function renderResult(r) {
+      const la = r.log_analysis || {};
+      const sev = la.severity_counts || {};
+      const hyps = r.hypotheses || [];
+      const top = hyps[0];
+      const ing = r.ingest_report || {};
+      const reliable = ing.reliable !== false;
+
+      // 1. Log-ingestion quality prominently near top
+      const unreadableItems = (ing.unreadable_lines || []).slice(0, 8)
+        .map((u) => `<li>Line ${u.line_no}: <code>${esc(u.text.slice(0, 120))}</code> — ${esc(u.reason)}</li>`)
+        .join("");
+      const qClass = !reliable ? "notice-err" : (ing.unreadable_count > 0 ? "notice-warn" : "notice-ok");
+      const qMsg = !reliable
+        ? "No log lines could be parsed from your input. Do not rely on any diagnosis until readable logs are provided."
+        : (ing.summary || "Logs ingested.");
+
+      el("ingest-quality-area").innerHTML = `
+        <div class="notice ${qClass}">
+          <div>
+            <b>Log Ingestion Quality:</b>
+            Detected format <code>${esc(ing.detected_format || "unknown")}</code>
+            &nbsp;·&nbsp; Parsed: <b>${ing.parsed_records ?? la.total_entries ?? 0}</b>
+            &nbsp;·&nbsp; Unreadable: <b>${ing.unreadable_count ?? 0}</b>
+          </div>
+          <div style="margin-top:4px;">${esc(qMsg)}</div>
+          ${unreadableItems ? `<details style="margin-top:8px;"><summary>View unreadable lines</summary><ul style="margin:6px 0 0;padding-left:18px;font-size:0.82rem;">${unreadableItems}</ul></details>` : ""}
+        </div>`;
+
+      // 2. Diagnosis section (top hypothesis, evidence, commits, missing info, verify questions)
+      const evMap = Object.fromEntries((r.evidence || []).map((e) => [e.id, e]));
+      const onsetText = la.onset?.ts ? la.onset.ts.replace("T", " ").replace("+00:00", " UTC") : "Not enough errors to estimate";
+      const ff = la.failing_frame ? `${la.failing_frame.file}:${la.failing_frame.line}` : "Not shown";
+      const top3 = (la.top_failing_frames || []).map((f) => `${f.file}:${f.line} (${f.count}x)`).join(", ");
+      const rep = r.incident_report;
+
+      let diagHtml = "";
+      if (!reliable) {
+        diagHtml = `<div class="notice notice-err"><b>Diagnosis withheld:</b> Input could not be parsed into valid log entries.</div>`;
+      } else if (top) {
+        const pct = Math.round(top.confidence * 100);
+        const evList = (top.evidence || []).map((id) => {
+          const ev = evMap[id];
+          return ev ? `<li><b>${esc(friendlyKind(ev.kind))}:</b> ${esc(ev.summary)}</li>` : "";
+        }).join("");
+        const qList = (top.verify_questions || []).map((q, qi) => {
+          const qKey = `0:${qi}`;
+          return `<label class="check-row"><input type="checkbox" class="q-chk" data-q="${qKey}" ${checkedQuestions.has(qKey) ? "checked" : ""} /><span>${esc(q)}</span></label>`;
+        }).join("");
+        const missingList = (r.missing || []).map((m) =>
+          `<li><b>${m.critical ? "Critical" : "Optional"}:</b> ${esc(m.item)} <span class="hint">(${esc(m.how)})</span></li>`
+        ).join("");
+
+        diagHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+            <div style="font-size:1.28rem;font-weight:700;">${esc(top.title)}</div>
+            <span class="pill pill-blue">${esc(confidenceLabel(top.confidence))}</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" data-target="${pct}%" style="width:0%"></div></div>
+          <div class="kv-grid">
+            <div><div class="kv-label">Service / Env</div><div class="kv-val">${esc(r.service)} (${esc(r.environment || "unknown")})</div></div>
+            <div><div class="kv-label">Impact</div><div class="kv-val">${rep ? esc(rep.severity + " (" + rep.priority + ")") : "Not set"}</div></div>
+            <div><div class="kv-label">Estimated Onset</div><div class="kv-val" style="font-size:0.9rem;">${esc(onsetText)}</div></div>
+            <div><div class="kv-label">Primary Failing Frame</div><div class="kv-val" style="font-size:0.88rem;"><code>${esc(ff)}</code></div></div>
+          </div>
+          ${renderTimelineChart(r)}
+          ${top3 ? `<p class="hint" style="margin-top:-8px;margin-bottom:14px;">Top failing locations across all error traces: <code>${esc(top3)}</code></p>` : ""}
+          ${top.suspect_commit ? `<div class="notice notice-ok"><b>Related Commit:</b> <code>${esc(top.suspect_commit)}</code> — “${esc(top.commit_message)}”${top.deployed_at ? ` · Deployed: <code>${esc(top.deployed_at)}</code>` : ""}</div>` : ""}
+          <div class="grid-2" style="margin-top:14px;">
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Supporting evidence</div>
+              <ul style="margin:0;padding-left:18px;font-size:0.88rem;">${evList || "<li>No evidence recorded.</li>"}</ul>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Questions to verify</div>
+              <div>${qList || "<span class='hint'>None recorded.</span>"}</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Missing information</div>
+            <ul style="margin:0;padding-left:18px;font-size:0.86rem;color:var(--muted);">${missingList || "<li>None.</li>"}</ul>
+          </div>
+          ${hyps.length > 1 ? `
+            <details>
+              <summary>Other possible causes (${hyps.length - 1})</summary>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:0.88rem;">
+                ${hyps.slice(1).map((h) => `<li><b>${esc(h.title)}</b> — ${esc(confidenceLabel(h.confidence))}</li>`).join("")}
+              </ul>
+            </details>` : ""}
+        `;
+      } else {
+        const missingList = (r.missing || []).map((m) => `<li>${esc(m.item)}</li>`).join("");
+        diagHtml = `
+          <div class="notice notice-warn">
+            <b>Unclassified / No confident match:</b> No hypothesis met the evidence threshold.
+          </div>
+          ${missingList ? `<div style="font-weight:700;font-size:0.9rem;margin-bottom:6px;">Missing information</div><ul style="margin:0;padding-left:18px;font-size:0.86rem;color:var(--muted);">${missingList}</ul>` : ""}
+        `;
+      }
+      el("diagnosis-content").innerHTML = diagHtml;
+      renderStageTracker(false);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.querySelectorAll("#diagnosis-content .meter-fill[data-target]").forEach((bar) => {
+            bar.style.width = bar.dataset.target;
+          });
+        });
+      });
+      document.querySelectorAll(".q-chk").forEach((box) => {
+        box.onchange = () => {
+          if (box.checked) checkedQuestions.add(box.dataset.q);
+          else checkedQuestions.delete(box.dataset.q);
+          el("tab-report").innerHTML = buildReadableReportMarkup(r, false);
+        };
+      });
+
+      // 3. Separate Recovery Actions section (keeping SafetyGate checks & auth intact)
+      const authStatus = currentUser
+        ? (currentUser.role === "approver"
+            ? `<span class="pill pill-allowed">Approver: ${esc(currentUser.username)}</span>`
+            : `<span class="pill pill-needs_approval">Viewer: ${esc(currentUser.username)} (Approver role needed for mutating actions)</span>`)
+        : `<button type="button" class="btn-link" id="inline-signin">Sign in as Approver</button>`;
+
+      const safetyBar = `
+        <div class="file-bar" style="margin-bottom:12px;">
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <label class="check-row"><input type="checkbox" id="chk-deploy-verified" ${safetyState.deployment_verified ? "checked" : ""} /> Deployment verified</label>
+            <label class="check-row"><input type="checkbox" id="chk-dry-run" ${safetyState.dry_run_reviewed ? "checked" : ""} /> Dry run reviewed</label>
+          </div>
+          <div>${authStatus}</div>
+        </div>`;
+
+      const feedbackBanner = lastActionNotice
+        ? `<div class="notice ${lastActionNotice.ok ? "notice-ok" : "notice-err"}" style="margin-bottom:12px;">${esc(lastActionNotice.text)}</div>`
+        : "";
+      const actions = top ? (top.actions || []) : [];
+      const actionsHtml = actions.length
+        ? `${safetyBar}<div id="actions-feedback">${feedbackBanner}</div>` + actions.map((a, idx) => {
+            const title = ACTION_LABELS[a.key] || a.key.replace(/_/g, " ");
+            const reasons = (a.reasons || []).map(friendlyReason).join(" · ");
+            return `
+              <div class="action-row">
+                <div style="flex:1;min-width:240px;">
+                  <span class="pill pill-${esc(a.status)}">${esc(friendlyStatus(a.status))}</span>
+                  <b style="margin-left:8px;">${esc(title)}</b>
+                  <span class="hint" style="margin-left:6px;">(${esc(a.risk)} risk)</span>
+                  <div class="hint">${esc(a.description)}</div>
+                  ${reasons ? `<div style="font-size:0.8rem;color:var(--amber);margin-top:3px;">Requirements: ${esc(reasons)}</div>` : ""}
+                </div>
+                <button type="button" class="btn-secondary run-action-btn" data-action-idx="${idx}" ${a.status !== "allowed" ? "disabled" : ""}>
+                  Run action
+                </button>
+              </div>`;
+          }).join("")
+        : `<p class="hint" style="margin:0;">No recovery actions suggested without a matched hypothesis.</p>`;
+
+      el("actions-content").innerHTML = actionsHtml;
+      el("actions-content").querySelectorAll(".run-action-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const a = actions[Number(btn.dataset.actionIdx)];
+          if (!a || !top) return;
+          btn.disabled = true;
+          executeAction(a.key, top.confidence, top.deployed_before_onset ?? null, r.service);
+        };
+      });
+      const inlineSignIn = el("inline-signin");
+      if (inlineSignIn) inlineSignIn.onclick = () => openAuthModal("login");
+      const dv = el("chk-deploy-verified");
+      const dr = el("chk-dry-run");
+      if (dv) dv.onchange = () => { safetyState.deployment_verified = dv.checked; runInvestigation({ saveHistory: false }); };
+      if (dr) dr.onchange = () => { safetyState.dry_run_reviewed = dr.checked; runInvestigation({ saveHistory: false }); };
+
+      ["copy-md-btn", "download-md-btn", "download-html-btn", "download-txt-btn", "print-report-btn"].forEach((id) => {
+        if (el(id)) el(id).disabled = false;
+      });
+
+      // 4. Supporting Details tabs
+      el("tab-report").innerHTML = buildReadableReportMarkup(r, false);
+      renderLogsTab(la, sev);
+
+      const changesRows = (r.code_changes || []).map((c) => {
+        const filesHtml = (c.files && c.files.length)
+          ? `<div class="file-tags">${c.files.map((f) => `<span class="file-chip">${esc(f)}</span>`).join("")}</div>`
+          : "";
+        const deployBadge = c.deployed_before_onset === true
+          ? `<span class="pill pill-needs_approval">Deployed before onset</span>`
+          : (c.deployed_before_onset === false ? `<span class="pill pill-allowed">Deployed after onset</span>` : "");
+        const w = c.weighted || {};
+        const diffHtml = c.patch_preview ? renderDiffPreview(c.patch_preview) : "";
+        return `
+          <div style="padding:12px 0;border-top:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div>
+                <b><code>${esc(c.sha.slice(0, 12))}</code></b>
+                ${c.author ? `<span class="hint" style="margin-left:6px;">by ${esc(c.author)}</span>` : ""}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                ${deployBadge}
+                <span class="pill pill-blue">Match score: ${c.score}</span>
+              </div>
+            </div>
+            <div style="font-size:0.88rem;margin-top:4px;">${esc(c.summary)}</div>
+            <div class="hint" style="margin-top:4px;">Breakdown — file: ${w.file ?? 0}, line: ${w.line ?? 0}, time: ${w.time ?? 0}, cleanup: ${w.cleanup ?? 0}</div>
+            ${filesHtml}
+            ${diffHtml ? `<details style="margin-top:8px;padding-top:8px;"><summary>View patch diff</summary>${diffHtml}</details>` : ""}
+          </div>`;
+      }).join("");
+      const simsRows = (r.similar_incidents || []).map((s) => `
+        <div style="padding:10px 0;border-top:1px solid var(--border);">
+          <b>${esc(s.id)} — ${esc(s.title)}</b> <span class="pill pill-blue">Similarity: ${s.similarity}</span>
+          <div class="hint" style="margin-top:4px;">Root cause: ${esc(s.root_cause)} · Fix: ${esc(s.fix)}</div>
+        </div>`).join("");
+      el("tab-changes").innerHTML = `
+        <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">Commits</div>
+        ${changesRows || '<p class="hint">No commits supplied.</p>'}
+        <div style="font-weight:700;font-size:0.9rem;margin:16px 0 4px;">Similar Past Incidents</div>
+        ${simsRows || '<p class="hint">No similar past incidents matched.</p>'}
+      `;
+
+      el("tab-raw").innerHTML = `<pre>${esc(JSON.stringify(r, null, 2))}</pre>`;
+    }
+
+    function renderLogsTab(la, sev, filter = "") {
+      const q = filter.trim().toLowerCase();
+      const rows = (la.templates || [])
+        .filter((t) => (t.level === "ERROR" || t.level === "WARN") && (!q || t.example.toLowerCase().includes(q) || t.pattern.toLowerCase().includes(q)))
+        .map((t) => `<tr><td><span class="pill ${t.level === "ERROR" ? "pill-blocked" : "pill-needs_approval"}">${esc(t.level)}</span></td><td><b>${t.count}</b></td><td>${esc(t.example)}</td></tr>`)
+        .join("");
+
+      el("tab-logs").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="hint">Total: <b>${la.total_entries ?? 0}</b> · Errors: <b>${sev.ERROR ?? 0}</b> · Warnings: <b>${sev.WARN ?? 0}</b> · Info: <b>${sev.INFO ?? 0}</b></span>
+          <input type="text" id="log-filter" value="${esc(filter)}" placeholder="Filter warnings or errors..." style="max-width:240px;" />
+        </div>
+        ${la.exception ? `<p style="font-size:0.86rem;"><b>Exception:</b> <code>${esc(la.exception.type)}</code> — ${esc(la.exception.message)}</p>` : ""}
+        ${rows ? `<table><thead><tr><th>Level</th><th>Count</th><th>Example Message</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="hint">No matching warnings or errors.</p>'}
+      `;
+      const fInput = el("log-filter");
+      if (fInput) {
+        fInput.oninput = () => renderLogsTab(la, sev, fInput.value);
+        if (filter) {
+          fInput.focus();
+          fInput.setSelectionRange(fInput.value.length, fInput.value.length);
+        }
+      }
+    }
+
+    function renderTimelineChart(r) {
+      const tl = r.timeline || {};
+      const buckets = tl.buckets || [];
+      if (!buckets.length) return "";
+
+      const maxVal = Math.max(1, ...buckets.map((b) => b.total || (b.error + b.warn + b.info)));
+      const W = 680;
+      const H = 96;
+      const padX = 10;
+      const padTop = 14;
+      const padBot = 20;
+      const plotH = H - padTop - padBot;
+      const slotW = (W - padX * 2) / buckets.length;
+      const barW = Math.max(8, Math.min(34, slotW * 0.66));
+
+      function bucketIndexFor(iso) {
+        if (!iso) return -1;
+        const t = Date.parse(iso);
+        if (Number.isNaN(t)) return -1;
+        for (let i = 0; i < buckets.length; i++) {
+          const s = Date.parse(buckets[i].start);
+          const e = Date.parse(buckets[i].end);
+          if (t >= s && t <= e) return i;
+        }
+        return -1;
+      }
+
+      const onsetIdx = bucketIndexFor(tl.onset);
+      const deployIdx = bucketIndexFor(tl.deployed_at);
+
+      const barsSvg = buckets.map((b, i) => {
+        const cx = padX + i * slotW + slotW / 2;
+        const x = cx - barW / 2;
+        const infoH = (b.info / maxVal) * plotH;
+        const warnH = (b.warn / maxVal) * plotH;
+        const errH = (b.error / maxVal) * plotH;
+        const yInfo = padTop + plotH - infoH;
+        const yWarn = yInfo - warnH;
+        const yErr = yWarn - errH;
+        const tip = `${b.label} — Errors: ${b.error}, Warnings: ${b.warn}, Other: ${b.info}`;
+        const showLabel = i === 0 || i === buckets.length - 1 || i === Math.floor(buckets.length / 2);
+        return `
+          <g>
+            <title>${esc(tip)}</title>
+            ${b.info > 0 ? `<rect x="${x.toFixed(1)}" y="${yInfo.toFixed(1)}" width="${barW.toFixed(1)}" height="${infoH.toFixed(1)}" rx="2" fill="rgba(96, 165, 250, 0.38)" />` : ""}
+            ${b.warn > 0 ? `<rect x="${x.toFixed(1)}" y="${yWarn.toFixed(1)}" width="${barW.toFixed(1)}" height="${warnH.toFixed(1)}" rx="2" fill="rgba(251, 191, 36, 0.78)" />` : ""}
+            ${b.error > 0 ? `<rect x="${x.toFixed(1)}" y="${yErr.toFixed(1)}" width="${barW.toFixed(1)}" height="${errH.toFixed(1)}" rx="2" fill="rgba(248, 113, 113, 0.90)" />` : ""}
+            ${showLabel ? `<text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="#94a3b8" font-size="10">${esc(b.label)}</text>` : ""}
+          </g>
+        `;
+      }).join("");
+
+      function markerLine(idx, color, label) {
+        if (idx < 0) return "";
+        const mx = padX + idx * slotW + slotW / 2;
+        return `
+          <line x1="${mx.toFixed(1)}" y1="6" x2="${mx.toFixed(1)}" y2="${padTop + plotH}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 2" />
+          <text x="${mx.toFixed(1)}" y="10" text-anchor="middle" fill="${color}" font-size="9" font-weight="700">${esc(label)}</text>
+        `;
+      }
+
+      return `
+        <div class="timeline-box">
+          <div class="timeline-head">
+            <b>Incident Event Timeline</b>
+            <div class="timeline-legend">
+              <span><i class="legend-dot" style="background:rgba(248,113,113,0.9);"></i>Error</span>
+              <span><i class="legend-dot" style="background:rgba(251,191,36,0.8);"></i>Warning</span>
+              <span><i class="legend-dot" style="background:rgba(96,165,250,0.45);"></i>Info/Other</span>
+            </div>
+          </div>
+          <svg class="timeline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Log severity counts across time">
+            <line x1="${padX}" y1="${padTop + plotH}" x2="${W - padX}" y2="${padTop + plotH}" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
+            ${barsSvg}
+            ${markerLine(deployIdx, "#38bdf8", "DEPLOY")}
+            ${markerLine(onsetIdx, "#f87171", "ONSET")}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderDiffPreview(patch) {
+      const lines = String(patch || "").split(/\r?\n/).map((line) => {
+        let cls = "diff-line";
+        if (line.startsWith("+") && !line.startsWith("+++")) cls += " diff-add";
+        else if (line.startsWith("-") && !line.startsWith("---")) cls += " diff-del";
+        else if (line.startsWith("@@")) cls += " diff-hunk";
+        return `<span class="${cls}">${esc(line)}</span>`;
+      }).join("");
+      return `<div class="diff-pre">${lines}</div>`;
+    }
+
+    function buildMarkdownReport(r) {
+      const top = (r.hypotheses || [])[0];
+      const ing = r.ingest_report || {};
+      const la = r.log_analysis || {};
+      const evMap = Object.fromEntries((r.evidence || []).map((e) => [e.id, e]));
+      const lines = [
+        `# AIRCAS Incident Investigation Report`,
+        ``,
+        `- **Service:** ${r.service || "unknown"}`,
+        `- **Environment:** ${r.environment || "unknown"}`,
+        `- **Log Ingestion:** \`${ing.detected_format || "unknown"}\` (${ing.parsed_records ?? 0} parsed, ${ing.unreadable_count ?? 0} unreadable)`,
+      ];
+      if (r.incident_report) {
+        lines.push(`- **Severity / Priority:** ${r.incident_report.severity} (${r.incident_report.priority})`);
+      }
+      if (la.onset?.ts) lines.push(`- **Estimated Onset:** ${la.onset.ts}`);
+      if (la.failing_frame) lines.push(`- **Primary Failing Frame:** \`${la.failing_frame.file}:${la.failing_frame.line}\``);
+      lines.push(``);
+      if (ing.reliable === false) {
+        lines.push(`## Diagnosis Withheld`, `No readable log lines could be parsed from the supplied input.`, ``);
+      } else if (top) {
+        lines.push(
+          `## Top Hypothesis: ${top.title}`,
+          `- **Confidence:** ${confidenceLabel(top.confidence)}`,
+          top.suspect_commit ? `- **Related Commit:** \`${top.suspect_commit}\` — ${top.commit_message || ""}` : `- **Related Commit:** None correlated`,
+          ``,
+          `### Supporting Evidence`
+        );
+        for (const id of top.evidence || []) {
+          const ev = evMap[id];
+          if (ev) lines.push(`- **${friendlyKind(ev.kind)}:** ${ev.summary}`);
+        }
+        if ((top.verify_questions || []).length) {
+          lines.push(``, `### Verification Checklist`);
+          top.verify_questions.forEach((q, qi) => {
+            const done = checkedQuestions.has(`0:${qi}`) ? "x" : " ";
+            lines.push(`- [${done}] ${q}`);
+          });
+        }
+        if ((top.actions || []).length) {
+          lines.push(``, `### Suggested Recovery Actions`);
+          for (const a of top.actions) {
+            lines.push(`- **${ACTION_LABELS[a.key] || a.key}** (${a.risk} risk) — *${friendlyStatus(a.status)}*`);
+          }
+        }
+      } else {
+        lines.push(`## Unclassified`, `No hypothesis met the evidence threshold.`, ``);
+      }
+      if ((r.missing || []).length) {
+        lines.push(``, `### Missing Information`);
+        for (const m of r.missing) lines.push(`- ${m.critical ? "[Critical]" : "[Optional]"} ${m.item}`);
+      }
+      return lines.join("\n");
+    }
+
+    function buildPlainTextReport(r) {
+      const top = (r.hypotheses || [])[0];
+      const ing = r.ingest_report || {};
+      const la = r.log_analysis || {};
+      const evMap = Object.fromEntries((r.evidence || []).map((e) => [e.id, e]));
+      const out = [
+        "AIRCAS INCIDENT INVESTIGATION REPORT",
+        "====================================",
+        `Service:       ${r.service || "unknown"}`,
+        `Environment:   ${r.environment || "unknown"}`,
+        `Log Quality:   ${ing.detected_format || "unknown"} format | ${ing.parsed_records ?? 0} parsed | ${ing.unreadable_count ?? 0} unreadable`,
+      ];
+      if (r.incident_report) {
+        out.push(`Impact:        ${r.incident_report.severity} (${r.incident_report.priority})`);
+      }
+      if (la.onset?.ts) out.push(`Est. Onset:    ${la.onset.ts}`);
+      if (la.failing_frame) out.push(`Failing Code:  ${la.failing_frame.file}:${la.failing_frame.line}`);
+      out.push("");
+      if (ing.reliable === false) {
+        out.push("DIAGNOSIS WITHHELD", "No readable log lines could be parsed from the supplied input.");
+      } else if (top) {
+        out.push(
+          `LIKELY CAUSE: ${top.title}`,
+          `Confidence:   ${confidenceLabel(top.confidence)}`,
+          top.explanation?.explanation ? `\nSummary:\n${top.explanation.explanation}` : "",
+          top.suspect_commit ? `\nRelated Commit: ${top.suspect_commit} - ${top.commit_message || ""}` : "",
+          "\nSupporting Evidence:"
+        );
+        for (const id of top.evidence || []) {
+          const ev = evMap[id];
+          if (ev) out.push(`  * ${friendlyKind(ev.kind)}: ${ev.summary}`);
+        }
+        if ((top.verify_questions || []).length) {
+          out.push("\nQuestions to Verify:");
+          top.verify_questions.forEach((q, qi) => {
+            const done = checkedQuestions.has(`0:${qi}`) ? "DONE" : "TODO";
+            out.push(`  [${done}] ${q}`);
+          });
+        }
+        if ((top.actions || []).length) {
+          out.push("\nSuggested Next Steps (Safety-Gated):");
+          for (const a of top.actions) {
+            out.push(`  * ${ACTION_LABELS[a.key] || a.key} (${a.risk} risk) -> ${friendlyStatus(a.status)}`);
+          }
+        }
+      } else {
+        out.push("NO MATCHED HYPOTHESIS", "No root-cause hypothesis met the evidence threshold.");
+      }
+      if ((r.missing || []).length) {
+        out.push("\nMissing Information:");
+        for (const m of r.missing) out.push(`  * ${m.critical ? "Critical" : "Optional"}: ${m.item}`);
+      }
+      return out.filter((line) => line !== undefined).join("\n");
+    }
+
+    function buildReadableReportMarkup(r, standalone = false) {
+      const top = (r.hypotheses || [])[0];
+      const ing = r.ingest_report || {};
+      const la = r.log_analysis || {};
+      const sev = la.severity_counts || {};
+      const evMap = Object.fromEntries((r.evidence || []).map((e) => [e.id, e]));
+      const onsetText = la.onset?.ts ? la.onset.ts.replace("T", " ").replace("+00:00", " UTC") : "Not enough errors to estimate";
+
+      const evidenceItems = top
+        ? (top.evidence || []).map((id) => {
+            const ev = evMap[id];
+            return ev ? `<li><b>${esc(friendlyKind(ev.kind))}:</b> ${esc(ev.summary)}</li>` : "";
+          }).join("")
+        : "";
+      const verifyItems = top
+        ? (top.verify_questions || []).map((q, qi) => {
+            const done = checkedQuestions.has(`0:${qi}`);
+            return `<li>[${done ? "Verified" : "Open"}] ${esc(q)}</li>`;
+          }).join("")
+        : "";
+      const actionItems = top
+        ? (top.actions || []).map((a) =>
+            `<li><b>${esc(ACTION_LABELS[a.key] || a.key)}</b> (${esc(a.risk)} risk) — <i>${esc(friendlyStatus(a.status))}</i></li>`
+          ).join("")
+        : "";
+      const missingItems = (r.missing || []).map((m) =>
+        `<li><b>${m.critical ? "Critical" : "Optional"}:</b> ${esc(m.item)}</li>`
+      ).join("");
+
+      const body = `
+        <div class="${standalone ? "report-doc" : ""}" style="${standalone ? "" : "font-size:0.9rem;line-height:1.6;"}">
+          <div class="notice ${ing.reliable === false ? "notice-err" : "notice-ok"}" style="margin-bottom:14px;">
+            <b>Executive Overview:</b>
+            Service <b>${esc(r.service || "unknown")}</b> (${esc(r.environment || "unknown")}) had
+            <b>${sev.ERROR ?? 0}</b> error(s) and <b>${sev.WARN ?? 0}</b> warning(s) across
+            <b>${ing.parsed_records ?? la.total_entries ?? 0}</b> parsed log record(s)
+            (format: <code>${esc(ing.detected_format || "unknown")}</code>).
+            ${r.incident_report ? `Impact: <b>${esc(r.incident_report.severity)} (${esc(r.incident_report.priority)})</b>.` : ""}
+          </div>
+
+          ${ing.reliable === false ? `
+            <p><b>Diagnosis Withheld:</b> AIRCAS could not parse readable log lines from your input, so no root cause is reported.</p>
+          ` : (top ? `
+            <h3 style="margin:12px 0 6px;">1. Likely Root Cause</h3>
+            <p style="margin:0 0 8px;"><b>${esc(top.title)}</b> — ${esc(confidenceLabel(top.confidence))}.</p>
+            ${top.explanation?.explanation ? `<p style="margin:0 0 10px;color:${standalone ? "#334155" : "var(--muted)"};white-space:pre-line;">${esc(top.explanation.explanation)}</p>` : ""}
+            <p style="margin:0 0 10px;">
+              <b>Estimated Onset:</b> ${esc(onsetText)}
+              ${la.failing_frame ? ` · <b>Primary Failing Location:</b> <code>${esc(la.failing_frame.file)}:${la.failing_frame.line}</code>` : ""}
+            </p>
+            ${top.suspect_commit ? `<p style="margin:0 0 10px;"><b>Related Code Change:</b> <code>${esc(top.suspect_commit)}</code> — “${esc(top.commit_message || "")}”</p>` : ""}
+
+            <h3 style="margin:14px 0 6px;">2. Why AIRCAS Flagged This (Supporting Evidence)</h3>
+            <ul style="margin:0 0 12px;padding-left:20px;">${evidenceItems || "<li>No specific evidence recorded.</li>"}</ul>
+
+            <h3 style="margin:14px 0 6px;">3. Questions to Verify Before Acting</h3>
+            <ul style="margin:0 0 12px;padding-left:20px;">${verifyItems || "<li>None listed.</li>"}</ul>
+
+            <h3 style="margin:14px 0 6px;">4. Recommended Next Steps &amp; Safety Gate</h3>
+            <ul style="margin:0 0 12px;padding-left:20px;">${actionItems || "<li>No recovery actions suggested.</li>"}</ul>
+          ` : `
+            <p><b>Unclassified Incident:</b> No known problem pattern matched the evidence threshold.</p>
+          `)}
+
+          ${missingItems ? `
+            <h3 style="margin:14px 0 6px;">5. Missing Information That Would Improve Confidence</h3>
+            <ul style="margin:0;padding-left:20px;">${missingItems}</ul>
+          ` : ""}
+        </div>
+      `;
+
+      if (!standalone) return body;
+      return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AIRCAS Report - ${esc(r.service || "Incident")}</title>
+        <style>
+          body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:820px;margin:36px auto;padding:0 20px;color:#0f172a;line-height:1.6;}
+          h1{margin:0 0 4px;font-size:1.5rem;} h3{font-size:1.02rem;border-bottom:1px solid #e2e8f0;padding-bottom:4px;}
+          .notice{padding:12px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;}
+          .notice-err{background:#fef2f2;border-color:#fecaca;color:#991b1b;}
+          code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:0.88em;}
+          @media print{body{margin:16px;}}
+        </style></head><body>
+        <h1>AIRCAS Incident Investigation Report</h1>
+        <p style="color:#475569;margin:0 0 18px;">Generated ${esc(new Date().toLocaleString())}</p>
+        ${body}
+      </body></html>`;
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function wireExportBtn() {
+      const btn = el("export-btn");
+      if (btn) {
+        btn.onclick = () => {
+          if (!lastResult) return;
+          downloadFile("aircas_report.json", JSON.stringify(lastResult, null, 2), "application/json");
+        };
+      }
+      const copyMd = el("copy-md-btn");
+      if (copyMd) {
+        copyMd.onclick = async () => {
+          if (!lastResult) return;
+          try {
+            await navigator.clipboard.writeText(buildMarkdownReport(lastResult));
+            showToast("Copied Markdown report to clipboard");
+          } catch (_) {
+            showToast("Clipboard blocked — use Export .md instead");
+          }
+        };
+      }
+      const dlMd = el("download-md-btn");
+      if (dlMd) {
+        dlMd.onclick = () => {
+          if (!lastResult) return;
+          downloadFile("aircas_postmortem.md", buildMarkdownReport(lastResult), "text/markdown;charset=utf-8");
+        };
+      }
+      const dlHtml = el("download-html-btn");
+      if (dlHtml) {
+        dlHtml.onclick = () => {
+          if (!lastResult) return;
+          downloadFile("aircas_report.html", buildReadableReportMarkup(lastResult, true), "text/html;charset=utf-8");
+        };
+      }
+      const dlTxt = el("download-txt-btn");
+      if (dlTxt) {
+        dlTxt.onclick = () => {
+          if (!lastResult) return;
+          downloadFile("aircas_report.txt", buildPlainTextReport(lastResult), "text/plain;charset=utf-8");
+        };
+      }
+      const printBtn = el("print-report-btn");
+      if (printBtn) {
+        printBtn.onclick = () => {
+          if (!lastResult) return;
+          const win = window.open("", "_blank", "noopener");
+          if (!win) {
+            showToast("Popup blocked — use Export HTML and print from your browser");
+            return;
+          }
+          win.document.open();
+          win.document.write(buildReadableReportMarkup(lastResult, true));
+          win.document.close();
+          win.focus();
+          win.print();
+        };
+      }
+    }
+    wireExportBtn();
+
+    (async () => {
+      updateReviewSummary();
+      await refreshAuth();
+      await refreshAudit();
+    })();
+
+    // Dark animated PCB circuit-board background (static on reduced-motion / small / slower devices)
+    (() => {
+      const canvas = el("tech-bg");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+                       (navigator.connection && navigator.connection.saveData);
+      const GRID = 36;
+      const DIRS = [
+        [1, 0], [1, 1], [0, 1], [-1, 1],
+        [-1, 0], [-1, -1], [0, -1], [1, -1],
+      ];
+      let width = 0;
+      let height = 0;
+      let chips = [];
+      let traces = [];
+      let vias = [];
+      let pulses = [];
+      let particles = [];
+      let rafId = null;
+      let pointer = { x: -9999, y: -9999 };
+      let phase = 0;
+
+      function shouldAnimate() {
+        return !reducedMotion && !lowPower && window.innerWidth >= 768;
+      }
+
+      function tracePointAt(pts, segIdx, t) {
+        const a = pts[segIdx];
+        const b = pts[segIdx + 1];
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      }
+
+      function buildCircuit() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cols = Math.floor(width / GRID);
+        const rows = Math.floor(height / GRID);
+        chips = [];
+        traces = [];
+        vias = [];
+        pulses = [];
+        particles = [];
+
+        // Soft drifting background data particles
+        const pCount = Math.min(24, Math.max(10, Math.floor((width * height) / 75000)));
+        for (let i = 0; i < pCount; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            r: 1.1 + Math.random() * 1.4,
+          });
+        }
+
+        // Place minimal IC chip footprints near corners/edges
+        const chipZones = [
+          { gx: 2, gy: 2 },
+          { gx: Math.max(4, cols - 6), gy: 2 },
+          { gx: 2, gy: Math.max(4, rows - 5) },
+          { gx: Math.max(4, cols - 6), gy: Math.max(4, rows - 5) },
+        ];
+        for (const z of chipZones) {
+          if (z.gx + 3 < cols && z.gy + 2 < rows) {
+            chips.push({ x: z.gx * GRID, y: z.gy * GRID, w: GRID * 3, h: GRID * 2 });
+          }
+        }
+
+        // Route crisp orthogonal + 45-degree PCB traces
+        const count = Math.min(38, Math.max(16, Math.floor((cols * rows) / 16)));
+        for (let i = 0; i < count; i++) {
+          let gx = Math.floor(Math.random() * Math.max(1, cols));
+          let gy = Math.floor(Math.random() * Math.max(1, rows));
+          const pts = [{ x: gx * GRID, y: gy * GRID }];
+          let dir = (i % 4) * 2;
+          const segs = 3 + (i % 4);
+          for (let s = 0; s < segs; s++) {
+            const len = (dir % 2 === 1) ? 1 : (1 + Math.floor(Math.random() * 3));
+            const [dx, dy] = DIRS[dir];
+            gx = Math.max(0, Math.min(cols, gx + dx * len));
+            gy = Math.max(0, Math.min(rows, gy + dy * len));
+            const last = pts[pts.length - 1];
+            const nx = gx * GRID;
+            const ny = gy * GRID;
+            if (nx !== last.x || ny !== last.y) pts.push({ x: nx, y: ny });
+            const turn = Math.random() > 0.45 ? 1 : -1;
+            dir = (dir + turn + 8) % 8;
+          }
+          if (pts.length >= 2) {
+            traces.push(pts);
+            vias.push(pts[0], pts[pts.length - 1]);
+            pulses.push({
+              trace: pts,
+              seg: 0,
+              t: Math.random(),
+              speed: 0.0045 + Math.random() * 0.0045,
+            });
+          }
+        }
+      }
+
+      function drawCircuit(animate) {
+        ctx.clearRect(0, 0, width, height);
+
+        // 0. Slowly drifting ambient radial glow on the dark canvas
+        const driftX = animate ? width * (0.5 + 0.14 * Math.sin(phase * 0.005)) : width * 0.5;
+        const driftY = animate ? height * (0.3 + 0.10 * Math.cos(phase * 0.004)) : height * 0.3;
+        const ambient = ctx.createRadialGradient(driftX, driftY, 40, driftX, driftY, Math.max(width, height) * 0.72);
+        ambient.addColorStop(0, "rgba(30, 64, 175, 0.20)");
+        ambient.addColorStop(0.5, "rgba(15, 23, 42, 0.10)");
+        ambient.addColorStop(1, "rgba(5, 9, 20, 0)");
+        ctx.fillStyle = ambient;
+        ctx.fillRect(0, 0, width, height);
+
+        // Soft drifting background data particles
+        for (const pt of particles) {
+          if (animate) {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            if (pt.x < 0) pt.x = width;
+            else if (pt.x > width) pt.x = 0;
+            if (pt.y < 0) pt.y = height;
+            else if (pt.y > height) pt.y = 0;
+          }
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(125, 211, 252, 0.22)";
+          ctx.fill();
+        }
+
+        // 1. Subtle alignment dot matrix
+        ctx.fillStyle = "rgba(148, 163, 184, 0.14)";
+        for (let x = GRID; x < width; x += GRID) {
+          for (let y = GRID; y < height; y += GRID) {
+            ctx.fillRect(x - 0.6, y - 0.6, 1.2, 1.2);
+          }
+        }
+
+        // 2. Dark IC footprints with perimeter pin stubs
+        ctx.lineWidth = 1;
+        for (const c of chips) {
+          ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+          ctx.fillRect(c.x, c.y, c.w, c.h);
+          ctx.strokeRect(c.x, c.y, c.w, c.h);
+
+          // Pin 1 index dot
+          ctx.beginPath();
+          ctx.arc(c.x + 8, c.y + 8, 2, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.38)";
+          ctx.fill();
+
+          // Top & bottom pin stubs
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.20)";
+          for (let px = c.x + 14; px < c.x + c.w - 8; px += 14) {
+            ctx.beginPath();
+            ctx.moveTo(px, c.y - 7);
+            ctx.lineTo(px, c.y);
+            ctx.moveTo(px, c.y + c.h);
+            ctx.lineTo(px, c.y + c.h + 7);
+            ctx.stroke();
+          }
+        }
+
+        // 3. Copper traces (restrained slate-cyan)
+        ctx.lineWidth = 1.25;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        for (const pts of traces) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.stroke();
+        }
+
+        // 4. Solder-pad vias with gentle pointer proximity glow
+        const breathe = animate ? (0.04 * Math.sin(phase * 0.03)) : 0;
+        for (const v of vias) {
+          const dist = Math.hypot(v.x - pointer.x, v.y - pointer.y);
+          const near = animate && dist < 140 ? (1 - dist / 140) : 0;
+          ctx.beginPath();
+          ctx.arc(v.x, v.y, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = near > 0
+            ? `rgba(56, 189, 248, ${(0.28 + near * 0.45).toFixed(3)})`
+            : `rgba(148, 163, 184, ${(0.26 + breathe).toFixed(3)})`;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(v.x, v.y, 1.3, 0, Math.PI * 2);
+          ctx.fillStyle = "#070c18";
+          ctx.fill();
+        }
+
+        // 5. Slow signal packets with soft fading tails along traces
+        if (animate) {
+          phase += 1;
+          for (const p of pulses) {
+            p.t += p.speed;
+            if (p.t >= 1) {
+              p.t = 0;
+              p.seg = (p.seg + 1) % (p.trace.length - 1);
+            }
+            const head = tracePointAt(p.trace, p.seg, p.t);
+            const tailT = Math.max(0, p.t - 0.22);
+            const tail = tracePointAt(p.trace, p.seg, tailT);
+            const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+            grad.addColorStop(0, "rgba(56, 189, 248, 0)");
+            grad.addColorStop(1, "rgba(96, 165, 250, 0.68)");
+            ctx.beginPath();
+            ctx.moveTo(tail.x, tail.y);
+            ctx.lineTo(head.x, head.y);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(head.x, head.y, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(head.x, head.y, 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
+            ctx.fill();
+          }
+        }
+      }
+
+      function tick() {
+        if (!shouldAnimate()) {
+          rafId = null;
+          drawCircuit(false);
+          return;
+        }
+        drawCircuit(true);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        buildCircuit();
+        if (shouldAnimate() && !rafId) tick();
+        else if (!shouldAnimate()) drawCircuit(false);
+      });
+
+      buildCircuit();
+      if (shouldAnimate()) tick();
+      else drawCircuit(false);
+    })();
+  </script>
+</body>
+</html>

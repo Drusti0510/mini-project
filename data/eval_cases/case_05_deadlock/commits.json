@@ -1,0 +1,13 @@
+[
+  {
+    "sha": "c5555555",
+    "author": "dev2",
+    "message": "fix: reorder lock in transfer transaction",
+    "files": [
+      "ledger/tx.py"
+    ],
+    "patch": "",
+    "committed_at": "2026-10-10T10:20:00Z",
+    "deployed_at": "2026-10-10T10:40:00Z"
+  }
+]

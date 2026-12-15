@@ -1,0 +1,537 @@
+{
+  "service": "payment-service",
+  "incident_report": {
+    "service": "Payment service",
+    "affected_users": 800,
+    "severity": "MEDIUM",
+    "priority": "P3"
+  },
+  "log_analysis": {
+    "total_entries": 179,
+    "severity_counts": {
+      "INFO": 89,
+      "WARN": 12,
+      "ERROR": 78
+    },
+    "malformed_lines": [],
+    "template_method": "regex",
+    "templates": [
+      {
+        "template_id": "T1",
+        "pattern": "Database connection pool exhausted",
+        "count": 30,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 30
+        },
+        "first_seen": "2025-03-14T11:58:24+00:00",
+        "last_seen": "2025-03-14T12:07:54+00:00",
+        "example": "Database connection pool exhausted"
+      },
+      {
+        "template_id": "T2",
+        "pattern": "Timeout acquiring connection after <*>",
+        "count": 24,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 24
+        },
+        "first_seen": "2025-03-14T11:58:39+00:00",
+        "last_seen": "2025-03-14T12:07:38+00:00",
+        "example": "Timeout acquiring connection after 30s"
+      },
+      {
+        "template_id": "T3",
+        "pattern": "Payment failed order_id=<*> reason=db_unavailable",
+        "count": 16,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 16
+        },
+        "first_seen": "2025-03-14T11:58:31+00:00",
+        "last_seen": "2025-03-14T12:08:01+00:00",
+        "example": "Payment failed order_id=ORD-2697 reason=db_unavailable"
+      },
+      {
+        "template_id": "T4",
+        "pattern": "Upstream returned HTTP <*> for POST /<*>/charge request_id=<*>",
+        "count": 8,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 8
+        },
+        "first_seen": "2025-03-14T12:00:48+00:00",
+        "last_seen": "2025-03-14T12:08:09+00:00",
+        "example": "Upstream returned HTTP 503 for POST /v1/charge request_id=820892"
+      },
+      {
+        "template_id": "T5",
+        "pattern": "Connection pool usage high: <*>% (<*>/<*> connections in use)",
+        "count": 8,
+        "level": "WARN",
+        "level_counts": {
+          "WARN": 8
+        },
+        "first_seen": "2025-03-14T11:55:05+00:00",
+        "last_seen": "2025-03-14T11:57:54+00:00",
+        "example": "Connection pool usage high: 70% (14/20 connections in use)"
+      },
+      {
+        "template_id": "T6",
+        "pattern": "Slow query detected: took <*>",
+        "count": 4,
+        "level": "WARN",
+        "level_counts": {
+          "WARN": 4
+        },
+        "first_seen": "2025-03-14T11:55:39+00:00",
+        "last_seen": "2025-03-14T11:58:12+00:00",
+        "example": "Slow query detected: took 1637ms"
+      },
+      {
+        "template_id": "T7",
+        "pattern": "Health check OK",
+        "count": 36,
+        "level": "INFO",
+        "level_counts": {
+          "INFO": 36
+        },
+        "first_seen": "2025-03-14T11:30:13+00:00",
+        "last_seen": "2025-03-14T12:08:19+00:00",
+        "example": "Health check OK"
+      },
+      {
+        "template_id": "T8",
+        "pattern": "Payment request received order_id=<*> amount=<*>",
+        "count": 35,
+        "level": "INFO",
+        "level_counts": {
+          "INFO": 35
+        },
+        "first_seen": "2025-03-14T11:31:00+00:00",
+        "last_seen": "2025-03-14T12:08:43+00:00",
+        "example": "Payment request received order_id=ORD-4872 amount=90.99"
+      },
+      {
+        "template_id": "T9",
+        "pattern": "Payment authorised order_id=<*> in <*>",
+        "count": 17,
+        "level": "INFO",
+        "level_counts": {
+          "INFO": 17
+        },
+        "first_seen": "2025-03-14T11:32:08+00:00",
+        "last_seen": "2025-03-14T12:09:54+00:00",
+        "example": "Payment authorised order_id=ORD-2160 in 343ms"
+      },
+      {
+        "template_id": "T10",
+        "pattern": "Service deployed version <*> (commit 9f3c2ab)",
+        "count": 1,
+        "level": "INFO",
+        "level_counts": {
+          "INFO": 1
+        },
+        "first_seen": "2025-03-14T11:50:00+00:00",
+        "last_seen": "2025-03-14T11:50:00+00:00",
+        "example": "Service deployed version 2.4.1 (commit 9f3c2ab)"
+      }
+    ],
+    "templates_by_level": {
+      "ERROR": [
+        {
+          "template_id": "T1",
+          "pattern": "Database connection pool exhausted",
+          "count": 30,
+          "level": "ERROR",
+          "level_counts": {
+            "ERROR": 30
+          },
+          "first_seen": "2025-03-14T11:58:24+00:00",
+          "last_seen": "2025-03-14T12:07:54+00:00",
+          "example": "Database connection pool exhausted"
+        },
+        {
+          "template_id": "T2",
+          "pattern": "Timeout acquiring connection after <*>",
+          "count": 24,
+          "level": "ERROR",
+          "level_counts": {
+            "ERROR": 24
+          },
+          "first_seen": "2025-03-14T11:58:39+00:00",
+          "last_seen": "2025-03-14T12:07:38+00:00",
+          "example": "Timeout acquiring connection after 30s"
+        },
+        {
+          "template_id": "T3",
+          "pattern": "Payment failed order_id=<*> reason=db_unavailable",
+          "count": 16,
+          "level": "ERROR",
+          "level_counts": {
+            "ERROR": 16
+          },
+          "first_seen": "2025-03-14T11:58:31+00:00",
+          "last_seen": "2025-03-14T12:08:01+00:00",
+          "example": "Payment failed order_id=ORD-2697 reason=db_unavailable"
+        },
+        {
+          "template_id": "T4",
+          "pattern": "Upstream returned HTTP <*> for POST /<*>/charge request_id=<*>",
+          "count": 8,
+          "level": "ERROR",
+          "level_counts": {
+            "ERROR": 8
+          },
+          "first_seen": "2025-03-14T12:00:48+00:00",
+          "last_seen": "2025-03-14T12:08:09+00:00",
+          "example": "Upstream returned HTTP 503 for POST /v1/charge request_id=820892"
+        }
+      ],
+      "WARN": [
+        {
+          "template_id": "T5",
+          "pattern": "Connection pool usage high: <*>% (<*>/<*> connections in use)",
+          "count": 8,
+          "level": "WARN",
+          "level_counts": {
+            "WARN": 8
+          },
+          "first_seen": "2025-03-14T11:55:05+00:00",
+          "last_seen": "2025-03-14T11:57:54+00:00",
+          "example": "Connection pool usage high: 70% (14/20 connections in use)"
+        },
+        {
+          "template_id": "T6",
+          "pattern": "Slow query detected: took <*>",
+          "count": 4,
+          "level": "WARN",
+          "level_counts": {
+            "WARN": 4
+          },
+          "first_seen": "2025-03-14T11:55:39+00:00",
+          "last_seen": "2025-03-14T11:58:12+00:00",
+          "example": "Slow query detected: took 1637ms"
+        }
+      ],
+      "INFO": [
+        {
+          "template_id": "T7",
+          "pattern": "Health check OK",
+          "count": 36,
+          "level": "INFO",
+          "level_counts": {
+            "INFO": 36
+          },
+          "first_seen": "2025-03-14T11:30:13+00:00",
+          "last_seen": "2025-03-14T12:08:19+00:00",
+          "example": "Health check OK"
+        },
+        {
+          "template_id": "T8",
+          "pattern": "Payment request received order_id=<*> amount=<*>",
+          "count": 35,
+          "level": "INFO",
+          "level_counts": {
+            "INFO": 35
+          },
+          "first_seen": "2025-03-14T11:31:00+00:00",
+          "last_seen": "2025-03-14T12:08:43+00:00",
+          "example": "Payment request received order_id=ORD-4872 amount=90.99"
+        },
+        {
+          "template_id": "T9",
+          "pattern": "Payment authorised order_id=<*> in <*>",
+          "count": 17,
+          "level": "INFO",
+          "level_counts": {
+            "INFO": 17
+          },
+          "first_seen": "2025-03-14T11:32:08+00:00",
+          "last_seen": "2025-03-14T12:09:54+00:00",
+          "example": "Payment authorised order_id=ORD-2160 in 343ms"
+        },
+        {
+          "template_id": "T10",
+          "pattern": "Service deployed version <*> (commit 9f3c2ab)",
+          "count": 1,
+          "level": "INFO",
+          "level_counts": {
+            "INFO": 1
+          },
+          "first_seen": "2025-03-14T11:50:00+00:00",
+          "last_seen": "2025-03-14T11:50:00+00:00",
+          "example": "Service deployed version 2.4.1 (commit 9f3c2ab)"
+        }
+      ]
+    },
+    "dominant_error_templates": [
+      {
+        "template_id": "T1",
+        "pattern": "Database connection pool exhausted",
+        "count": 30,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 30
+        },
+        "first_seen": "2025-03-14T11:58:24+00:00",
+        "last_seen": "2025-03-14T12:07:54+00:00",
+        "example": "Database connection pool exhausted"
+      },
+      {
+        "template_id": "T2",
+        "pattern": "Timeout acquiring connection after <*>",
+        "count": 24,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 24
+        },
+        "first_seen": "2025-03-14T11:58:39+00:00",
+        "last_seen": "2025-03-14T12:07:38+00:00",
+        "example": "Timeout acquiring connection after 30s"
+      },
+      {
+        "template_id": "T3",
+        "pattern": "Payment failed order_id=<*> reason=db_unavailable",
+        "count": 16,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 16
+        },
+        "first_seen": "2025-03-14T11:58:31+00:00",
+        "last_seen": "2025-03-14T12:08:01+00:00",
+        "example": "Payment failed order_id=ORD-2697 reason=db_unavailable"
+      },
+      {
+        "template_id": "T4",
+        "pattern": "Upstream returned HTTP <*> for POST /<*>/charge request_id=<*>",
+        "count": 8,
+        "level": "ERROR",
+        "level_counts": {
+          "ERROR": 8
+        },
+        "first_seen": "2025-03-14T12:00:48+00:00",
+        "last_seen": "2025-03-14T12:08:09+00:00",
+        "example": "Upstream returned HTTP 503 for POST /v1/charge request_id=820892"
+      }
+    ],
+    "onset": {
+      "ts": "2025-03-14T11:58:24+00:00",
+      "method": "error_burst",
+      "reason": "First of 5+ dominant-pattern errors within 300s (78 dominant errors in total). Heuristic estimate.",
+      "errors_considered": 78
+    },
+    "failing_frame": {
+      "file": "/app/payments/db.py",
+      "line": 58,
+      "func": "get_db_session"
+    },
+    "sample_stack_trace": {
+      "all_frames": [
+        {
+          "file": "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py",
+          "line": 177,
+          "func": "_do_get"
+        },
+        {
+          "file": "/app/payments/db.py",
+          "line": 58,
+          "func": "get_db_session"
+        },
+        {
+          "file": "/app/payments/service.py",
+          "line": 142,
+          "func": "process_payment"
+        }
+      ],
+      "application_frames": [
+        {
+          "file": "/app/payments/db.py",
+          "line": 58,
+          "func": "get_db_session"
+        },
+        {
+          "file": "/app/payments/service.py",
+          "line": 142,
+          "func": "process_payment"
+        }
+      ]
+    },
+    "note": "Log frequency describes what happened; it does not by itself prove the root cause.",
+    "exception": {
+      "type": "sqlalchemy.exc.TimeoutError",
+      "message": "QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30"
+    }
+  },
+  "code_changes": [],
+  "similar_incidents": [],
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "log",
+      "summary": "78 warning/error lines match this failure type; dominant pattern T1: \"Database connection pool exhausted\" first seen 2025-03-14T11:58:24+00:00",
+      "weight": 0.45,
+      "ref": "T1"
+    },
+    {
+      "id": "E2",
+      "kind": "log",
+      "summary": "8 warning/error lines match this failure type; dominant pattern T4: \"Upstream returned HTTP <*> for POST /<*>/charge request_id=<*>\" first seen 2025-03-14T12:00:48+00:00",
+      "weight": 0.41,
+      "ref": "T4"
+    }
+  ],
+  "hypotheses": [
+    {
+      "category": "db_connection_pool_exhaustion",
+      "title": "Database connection pool exhausted (probable connection leak)",
+      "confidence": 0.4,
+      "evidence": [
+        "E1"
+      ],
+      "missing_info": [
+        "No code-change or deploy records for the window.",
+        "No similar past incident found.",
+        "No metrics supplied (pool usage, error rate, latency, CPU/memory)."
+      ],
+      "verify_questions": [
+        "Does pool utilisation climb steadily after the deploy (leak) or jump with traffic?",
+        "Does the database show many idle-in-transaction sessions from this service?",
+        "Did request volume change since the deploy?"
+      ],
+      "action_keys": [
+        "verify_deployment",
+        "check_pool_metrics",
+        "rollback_deployment",
+        "restart_service"
+      ],
+      "suspect_commit": null,
+      "commit_message": null,
+      "deployed_at": null,
+      "incident_start": null,
+      "deployed_before_onset": null,
+      "explanation": {
+        "source": "Safe Template",
+        "validation": "Not run - template built from supplied evidence.",
+        "explanation": "POSSIBLE ROOT CAUSE:\nDatabase connection pool exhausted (probable connection leak)\n\nREASONING:\nThe heuristic confidence score of 0.4 suggests this possible root cause.\n\nSUPPORTING EVIDENCE:\n- [E1] 78 warning/error lines match this failure type; dominant pattern T1: \"Database connection pool exhausted\" first seen 2025-03-14T11:58:24+00:00\n\nMISSING TECHNICAL INFORMATION:\n- No code-change or deploy records for the window.\n- No similar past incident found.\n- No metrics supplied (pool usage, error rate, latency, CPU/memory).\n\nQUESTIONS FOR ENGINEER:\n- Does pool utilisation climb steadily after the deploy (leak) or jump with traffic?\n- Does the database show many idle-in-transaction sessions from this service?\n- Did request volume change since the deploy?\n\nRECOMMENDED INVESTIGATION ACTIONS:\n- verify_deployment\n- check_pool_metrics\n- rollback_deployment\n- restart_service"
+      },
+      "actions": [
+        {
+          "key": "verify_deployment",
+          "description": "Confirm the suspect build is what is running and it was deployed before the errors began",
+          "risk": "low",
+          "mutating": false,
+          "status": "allowed",
+          "reasons": []
+        },
+        {
+          "key": "check_pool_metrics",
+          "description": "Plot pool utilisation: a steady climb after the deploy suggests a leak, a spike suggests load",
+          "risk": "low",
+          "mutating": false,
+          "status": "allowed",
+          "reasons": []
+        },
+        {
+          "key": "rollback_deployment",
+          "description": "Roll the service back to the previous revision (reversible)",
+          "risk": "medium",
+          "mutating": true,
+          "status": "blocked",
+          "reasons": [
+            "deployment_verified: verify the running build and deploy time first",
+            "suspect_before_onset: the suspect change must have shipped before the errors began",
+            "confidence: needs >= 0.60, have 0.40",
+            "dry_run_reviewed: review the dry-run output before touching prod",
+            "human_approval: a named human must approve"
+          ]
+        },
+        {
+          "key": "restart_service",
+          "description": "Restart pods to free leaked connections (temporary relief, the bug stays)",
+          "risk": "medium",
+          "mutating": true,
+          "status": "needs_approval",
+          "reasons": [
+            "dry_run_reviewed: review the dry-run output before touching prod",
+            "human_approval: a named human must approve"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "upstream_timeout",
+      "title": "Upstream dependency slow or unavailable",
+      "confidence": 0.36,
+      "evidence": [
+        "E2"
+      ],
+      "missing_info": [
+        "No code-change or deploy records for the window.",
+        "No similar past incident found.",
+        "No metrics supplied (pool usage, error rate, latency, CPU/memory)."
+      ],
+      "verify_questions": [
+        "Is the dependency's own dashboard red at the same time?"
+      ],
+      "action_keys": [
+        "verify_deployment",
+        "restart_service"
+      ],
+      "suspect_commit": null,
+      "commit_message": null,
+      "deployed_at": null,
+      "incident_start": null,
+      "deployed_before_onset": null,
+      "explanation": {
+        "source": "Safe Template",
+        "validation": "Not run - template built from supplied evidence.",
+        "explanation": "POSSIBLE ROOT CAUSE:\nUpstream dependency slow or unavailable\n\nREASONING:\nThe heuristic confidence score of 0.36 suggests this possible root cause.\n\nSUPPORTING EVIDENCE:\n- [E2] 8 warning/error lines match this failure type; dominant pattern T4: \"Upstream returned HTTP <*> for POST /<*>/charge request_id=<*>\" first seen 2025-03-14T12:00:48+00:00\n\nMISSING TECHNICAL INFORMATION:\n- No code-change or deploy records for the window.\n- No similar past incident found.\n- No metrics supplied (pool usage, error rate, latency, CPU/memory).\n\nQUESTIONS FOR ENGINEER:\n- Is the dependency's own dashboard red at the same time?\n\nRECOMMENDED INVESTIGATION ACTIONS:\n- verify_deployment\n- restart_service"
+      },
+      "actions": [
+        {
+          "key": "verify_deployment",
+          "description": "Confirm the suspect build is what is running and it was deployed before the errors began",
+          "risk": "low",
+          "mutating": false,
+          "status": "allowed",
+          "reasons": []
+        },
+        {
+          "key": "restart_service",
+          "description": "Restart pods to free leaked connections (temporary relief, the bug stays)",
+          "risk": "medium",
+          "mutating": true,
+          "status": "blocked",
+          "reasons": [
+            "confidence: needs >= 0.40, have 0.36",
+            "dry_run_reviewed: review the dry-run output before touching prod",
+            "human_approval: a named human must approve"
+          ]
+        }
+      ]
+    }
+  ],
+  "unclassified_log_templates": [],
+  "missing": [
+    {
+      "item": "No code-change or deploy records for the window.",
+      "critical": true,
+      "how": "Connect the CI/CD or git history for this service."
+    },
+    {
+      "item": "No similar past incident found.",
+      "critical": false,
+      "how": "Index more post-mortems; this may be a novel failure."
+    },
+    {
+      "item": "No metrics supplied (pool usage, error rate, latency, CPU/memory).",
+      "critical": false,
+      "how": "Attach Prometheus queries for the incident window."
+    }
+  ],
+  "warnings": [
+    "No commits supplied: code changes not analysed.",
+    "No past incidents supplied: history not searched."
+  ]
+}

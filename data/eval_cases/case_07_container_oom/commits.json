@@ -1,0 +1,13 @@
+[
+  {
+    "sha": "c7777777",
+    "author": "dev1",
+    "message": "ops: reduce container memory limit",
+    "files": [
+      "deploy/values.yaml"
+    ],
+    "patch": "",
+    "committed_at": "2026-10-10T12:30:00Z",
+    "deployed_at": "2026-10-10T12:45:00Z"
+  }
+]

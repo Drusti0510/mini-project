@@ -1,0 +1,9 @@
+pydantic>=2
+fastapi
+uvicorn
+python-multipart
+requests
+scikit-learn
+drain3>=0.9.11
+pytest>=7
+httpx
